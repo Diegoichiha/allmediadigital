@@ -385,3 +385,15 @@ a.g-btn:hover{background:var(--accent-2)}
 .seal span{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
 @media(max-width:900px){.team-grid{grid-template-columns:repeat(2,1fr)}.cert-grid,.guar{grid-template-columns:1fr}.guar{justify-items:center;text-align:center;padding:32px 22px}}
 @media(max-width:640px){.team-grid{gap:12px}.team b{font-size:18px}.voice-track blockquote{padding:26px}}
+
+/* logos de plataformas */
+.marquee ul{align-items:center;gap:18px;padding:14px 18px 30px 0;font-size:13px}
+.band q{margin-top:2px}
+.marquee li{display:grid;justify-items:center;gap:10px;width:112px;padding:18px 8px 12px;border-radius:16px;border:1px solid transparent;cursor:default;transition:transform .35s var(--ease),background .35s,border-color .35s,box-shadow .35s}
+.marquee li i{width:36px;height:36px;background:#cfc8c0;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat;transition:background .35s,transform .45s var(--ease)}
+.marquee li span{font-weight:700;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .35s var(--ease)}
+.marquee li:hover{transform:translateY(-6px);background:color-mix(in srgb,var(--c) 14%,transparent);border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 14px 34px -14px var(--c)}
+.marquee li:hover i{background:var(--c);transform:scale(1.18) rotate(-6deg)}
+.marquee li:hover span{opacity:1;transform:none;color:var(--cream)}
+.marquee:hover ul{animation-play-state:paused}
+@media(hover:none){.marquee li span{opacity:1;transform:none}}

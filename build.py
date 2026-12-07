@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Genera el sitio: portadas (EN/ES) y páginas internas desde content/*.json.  Uso: python build.py"""
+import hashlib
 import html
 import json
 import re
@@ -20,6 +21,10 @@ ICONS = {
     "mail": '<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m4 7 8 6 8-6"/>',
     "chart": '<path d="M4 20V4M4 20h17M8 16v-4M12 16V8M16 16v-6M20 16V6"/>',
 }
+
+
+def ver(name):
+    return hashlib.md5((ROOT / "assets" / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
 
 
 def svg(k):
@@ -78,8 +83,11 @@ def page(lang):
     ]
     quote_html = "".join(f'<blockquote><p>“{q}”</p><footer><b>{n}</b><span>{r}</span></footer></blockquote>' for q, n, r in quotes)
 
-    tools = ["Google", "Meta", "Shopify", "Instagram", "Semrush", "Stripe", "LinkedIn", "YouTube", "Anthropic", "OpenAI", "Figma", "Netlify"]
-    tool_list = "".join(f"<li>{x}</li>" for x in tools)
+    tools = [("Google", "google", "#4285f4"), ("Meta", "meta", "#2b8cff"), ("Shopify", "shopify", "#95bf47"), ("Instagram", "instagram", "#ff4f8b"),
+             ("Semrush", "semrush", "#ff642d"), ("Stripe", "stripe", "#8b85ff"), ("LinkedIn", "linkedin", "#3b9be8"), ("YouTube", "youtube", "#ff3b3b"),
+             ("Anthropic", "anthropic", "#d9a27e"), ("OpenAI", "openai", "#4fd1a5"), ("Figma", "figma", "#ff7262"), ("Netlify", "netlify", "#32e6e2")]
+    icon = "https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/{}.svg"
+    tool_list = "".join(f'<li style="--c:{c};--logo:url({icon.format(slug)})"><i aria-hidden="true"></i><span>{name}</span></li>' for name, slug, c in tools)
 
     # ---------- system demo ----------
     stages = [
@@ -184,7 +192,7 @@ def page(lang):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{a}styles.css">
+<link rel="stylesheet" href="{a}styles.css?v={ver("styles.css")}">
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
@@ -333,7 +341,7 @@ def page(lang):
 
 <dialog id="login" aria-labelledby="login-t"><button type="button" class="x" data-close aria-label="{t("Close", "Cerrar")}">×</button><h3 id="login-t">{t("Client portal", "Portal de clientes")}</h3><p>{t("Online access is coming soon. If you are a client, contact your team.", "El acceso en línea estará disponible pronto. Si eres cliente, escribe a tu equipo.")}</p><a class="btn btn-a" href="{SITE}/contact">{t("Contact us", "Escríbenos")}</a></dialog>
 <dialog id="offer" aria-labelledby="offer-t"><button type="button" class="x" data-close aria-label="{t("Close", "Cerrar")}">×</button><div class="eyebrow">{t("Free", "Gratis")}</div><h3 id="offer-t">{t("Where are you losing clients?", "¿Dónde estás perdiendo clientes?")}</h3><p>{t("Get a free audit of your whole customer journey, delivered in 48 hours.", "Recibe en 48 horas una auditoría gratuita de todo el recorrido de tu cliente.")}</p><a class="btn btn-a" href="{audit}" data-close>{t("Get my audit", "Quiero mi auditoría")} <i>→</i></a></dialog>
-<script src="{a}main.js" defer></script>
+<script src="{a}main.js?v={ver("main.js")}" defer></script>
 </body>
 </html>
 '''
