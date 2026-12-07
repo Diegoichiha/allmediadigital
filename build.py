@@ -41,17 +41,18 @@ def page(lang):
         for i, w in enumerate(words))
 
     slides = [
-        ("img", "santi-sosa.webp", t("Founder-led", "Liderado por su fundador"), "Santi Sosa", t("Founder of All Digital Media", "Fundador de All Digital Media")),
-        ("art", ("g1", "ai"), t("Applied AI", "IA aplicada"), t("AI that answers, qualifies and follows up", "IA que responde, califica y da seguimiento"), ""),
-        ("img", "villazzo-1.jpg", t("Our work", "Nuestro trabajo"), "Villazzo", t("Luxury villa rentals in Miami", "Alquiler de villas de lujo en Miami")),
-        ("art", ("g2", "search"), t("Get found", "Que te encuentren"), t("Search and local SEO that brings demand", "Búsqueda y SEO local que traen demanda"), ""),
-        ("img", "living-inspire-1.jpg", t("Our work", "Nuestro trabajo"), "Living &amp; Inspire", t("Content and visual identity", "Contenido e identidad visual")),
-        ("art", ("g3", "ads"), t("Paid media", "Pauta digital"), t("Campaigns built on buying intent", "Campañas basadas en intención de compra"), ""),
-        ("img", "margarita-bravo.jpg", t("Our work", "Nuestro trabajo"), "Margarita Bravo", t("Luxury interior design studio", "Estudio de diseño de interiores de lujo")),
+        ("slides/santi.webp", t("Founder-led", "Liderado por su fundador"), "Santi Sosa", t("Founder of All Digital Media", "Fundador de All Digital Media")),
+        ("https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=1200&fit=crop&q=75&auto=format", t("Applied AI", "IA aplicada"), t("AI that answers, qualifies and follows up", "IA que responde, califica y da seguimiento"), ""),
+        ("slides/villazzo.webp", t("Our work", "Nuestro trabajo"), "Villazzo", t("Luxury villa rentals in Miami", "Alquiler de villas de lujo en Miami")),
+        ("https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=1200&fit=crop&q=75&auto=format", t("Get found", "Que te encuentren"), t("Search and local SEO that brings demand", "Búsqueda y SEO local que traen demanda"), ""),
+        ("slides/living.webp", t("Our work", "Nuestro trabajo"), "Living &amp; Inspire", t("Content and visual identity", "Contenido e identidad visual")),
+        ("https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=1200&fit=crop&q=75&auto=format", t("Paid media", "Pauta digital"), t("Campaigns built on buying intent", "Campañas basadas en intención de compra"), ""),
+        ("slides/margarita.webp", t("Our work", "Nuestro trabajo"), "Margarita Bravo", t("Luxury interior design studio", "Estudio de diseño de interiores de lujo")),
     ]
     slide_html = ""
-    for kind, src, tag, title, sub in slides:
-        media = f'<img src="{a}{src}" alt="" draggable="false">' if kind == "img" else f'<div class="art {src[0]}">{svg(src[1])}</div>'
+    for src, tag, title, sub in slides:
+        url = src if src.startswith("http") else a + src
+        media = f'<img src="{url}" alt="" draggable="false" decoding="async">'
         extra = f"<span>{sub}</span>" if sub else ""
         slide_html += f'<figure class="slide">{media}<figcaption><small>{tag}</small><b>{title}</b>{extra}</figcaption></figure>'
 

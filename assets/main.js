@@ -34,7 +34,7 @@
   // hero coverflow
   const flow = $('.flow');
   const slides = $$('.slide', flow);
-  let cur = 0, timer, startX = null, hover = false, seen = true;
+  let cur = 0, timer, startX = null, seen = true;
   const paint = () => {
     const n = slides.length, step = slides[0].offsetWidth;
     slides.forEach((s, i) => {
@@ -49,13 +49,13 @@
     });
   };
   const go = k => { cur = (cur + k + slides.length) % slides.length; paint(); };
+  let first = true;
   const play = () => {
-    clearInterval(timer);
-    if (!calm && !hover && seen) timer = setInterval(() => go(1), 3000);
+    clearTimeout(timer);
+    if (calm || !seen || startX !== null) return;
+    timer = setTimeout(() => { first = false; go(1); play(); }, first ? 1200 : 2500);
   };
-  flow.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; play(); } });
-  flow.addEventListener('pointerleave', () => { hover = false; play(); });
-  flow.addEventListener('pointerdown', e => { startX = e.clientX; flow.classList.add('drag'); });
+  flow.addEventListener('pointerdown', e => { startX = e.clientX; flow.classList.add('drag'); clearTimeout(timer); });
   addEventListener('pointerup', e => {
     if (startX === null) return;
     const dx = e.clientX - startX;
@@ -64,7 +64,7 @@
     if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
     play();
   });
-  addEventListener('pointercancel', () => { startX = null; flow.classList.remove('drag'); });
+  addEventListener('pointercancel', () => { startX = null; flow.classList.remove('drag'); play(); });
   flow.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') go(1);
     if (e.key === 'ArrowLeft') go(-1);

@@ -63,13 +63,13 @@ nav.main a:hover::after,nav.main a.on::after{transform:scaleX(1)}
 .pills{display:flex;flex-wrap:wrap;gap:20px;list-style:none;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:34px}
 .pills li::before{content:"●";color:var(--accent);margin-right:8px}
 .cta-col{display:flex;gap:12px;flex-wrap:wrap}
-.fade{animation:fade 1s .5s var(--ease) both}
+.fade{animation:fade .7s .1s var(--ease) both}
 @keyframes fade{from{opacity:0;transform:translateY(18px)}}
 
 .flow{position:relative;height:min(700px,calc(100svh - 150px));min-height:480px;touch-action:pan-y;user-select:none;cursor:grab;
   -webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 90%,transparent)}
 .flow.drag{cursor:grabbing}
-.slide{position:absolute;left:50%;top:50%;width:min(400px,62%);height:92%;border-radius:18px;overflow:hidden;background:var(--navy);translate:-50% -50%;transition:transform .8s var(--ease),filter .8s,opacity .8s}
+.slide{position:absolute;left:50%;top:50%;width:min(400px,62%);height:92%;border-radius:18px;overflow:hidden;background:var(--navy);translate:-50% -50%;transition:transform .55s var(--ease),filter .55s,opacity .55s}
 .slide img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(3,6,12,.92))}
 .slide figcaption{position:absolute;left:24px;right:24px;bottom:24px;z-index:2}
