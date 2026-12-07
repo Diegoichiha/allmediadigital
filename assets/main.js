@@ -164,24 +164,17 @@
     setInterval(tickClock, 1000);
   }
 
-  // carrusel de testimonios
-  const voices = $('.voice-track');
-  if (voices) {
-    const items = $$('blockquote', voices);
-    let at = 0, auto, inView = false;
-    const mid = el => el.offsetLeft + el.offsetWidth / 2;
-    const sync = () => {
-      const c = voices.scrollLeft + voices.clientWidth / 2;
-      at = items.reduce((best, el, i) => Math.abs(mid(el) - c) < Math.abs(mid(items[best]) - c) ? i : best, 0);
-      items.forEach((el, i) => el.classList.toggle('on', i === at));
-    };
-    const show = i => voices.scrollTo({ left: mid(items[(i + items.length) % items.length]) - voices.clientWidth / 2, behavior: calm ? 'auto' : 'smooth' });
-    const run = () => { clearInterval(auto); if (!calm && inView) auto = setInterval(() => show(at + 1), 7000); };
-    voices.addEventListener('scroll', sync, { passive: true });
-    $('[data-vprev]').addEventListener('click', () => { show(at - 1); run(); });
-    $('[data-vnext]').addEventListener('click', () => { show(at + 1); run(); });
-    sync();
-    new IntersectionObserver(es => { inView = es[0].isIntersecting; run(); }).observe(voices);
+  // mosaico de testimonios: recorta los largos y carga el resto bajo demanda
+  const wall = $('.wall');
+  if (wall) {
+    const check = () => $$('.say', wall).forEach(c => {
+      const text = $('p', c), more = $('.more', c);
+      if (!c.classList.contains('open')) more.hidden = text.scrollHeight <= text.clientHeight + 2;
+    });
+    $$('.more', wall).forEach(b => b.addEventListener('click', () => { b.closest('.say').classList.add('open'); b.hidden = true; }));
+    $('#wall-more').addEventListener('click', e => { wall.classList.add('all'); e.target.closest('.wall-more').remove(); check(); });
+    addEventListener('resize', check);
+    document.fonts.ready.then(check);
   }
 
   // login notice and one-time audit popup

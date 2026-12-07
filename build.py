@@ -81,7 +81,30 @@ def page(lang):
         (t("I was skeptical about AI handling our initial client communications. But it sounds exactly like us, answers tax questions accurately, and books consultations while I sleep.", "Dudaba de que la IA atendiera el primer contacto con clientes. Pero suena igual a nosotros, responde con precisión las preguntas de impuestos y agenda consultas mientras duermo."), "David Walker", t("CPA, Founder, Walker Accounting", "Contador, fundador de Walker Accounting")),
         (t("They understood my vision immediately. I needed a digital home that reflected my career and my teaching, as personal as my one-on-one sessions. They delivered exactly that.", "Entendieron mi visión de inmediato. Necesitaba una casa digital que reflejara mi carrera y mi enseñanza, tan personal como mis sesiones individuales. Eso me entregaron."), "Dimiter Marinov", t("Actor & Acting Coach", "Actor y coach de actuación")),
     ]
-    quote_html = "".join(f'<blockquote><p>“{q}”</p><footer><b>{n}</b><span>{r}</span></footer></blockquote>' for q, n, r in quotes)
+    # tarjetas de ejemplo: sin nombres inventados, se reemplazan por testimonios reales
+    role = t("Role · Business", "Cargo · Negocio")
+    samples = [
+        t("Before this we had three vendors and no clear plan. Now we know what is being done each week and what it is for.", "Antes teníamos tres proveedores y ningún plan claro. Ahora sabemos qué se hace cada semana y para qué."),
+        t("The audit showed us we were losing calls after hours. That alone changed how we answer new clients.", "La auditoría nos mostró que perdíamos llamadas fuera de horario. Solo eso cambió la forma en que atendemos a los clientes nuevos."),
+        t("I finally understand which channel brings clients and which one only brings noise.", "Por fin entiendo qué canal trae clientes y cuál solo hace ruido."),
+        t("The follow-up is automatic and still sounds like us. My team spends its time on the people who are ready to book.", "El seguimiento es automático y aun así suena como nosotros. Mi equipo dedica el tiempo a quienes ya están listos para reservar."),
+        t("Clear explanations, no jargon. We learned why each decision was made, not just what was delivered.", "Explicaciones claras y sin tecnicismos. Aprendimos el porqué de cada decisión, no solo qué se entregó."),
+        t("Our reviews started to grow once asking for them became part of the process.", "Nuestras reseñas empezaron a crecer cuando pedirlas pasó a ser parte del proceso."),
+        t("One team, one report, one conversation. That saved us hours every month.", "Un equipo, un informe, una conversación. Eso nos ahorra horas cada mes."),
+    ]
+    cards = [(q, n, r, False) for q, n, r in quotes]
+    for i, q in enumerate(samples):
+        cards.insert(i * 2 + 1, (q, t("Client name", "Nombre del cliente"), role, True))
+
+
+    def card(q, name, job, is_sample):
+        initials = "?" if is_sample else "".join(w[0] for w in name.split()[:2])
+        flag = f'<em class="flag">{t("Sample", "Ejemplo")}</em>' if is_sample else ""
+        return (f'<article class="say"><div class="who"><i aria-hidden="true">{initials}</i><div><b>{name}</b><span>{job}</span></div></div>'
+                f'<p>{q}</p><button type="button" class="more" hidden>{t("Read more", "Leer más")}</button>{flag}</article>')
+
+
+    quote_html = "".join(card(*c) for c in cards)
 
     tools = [("Google", "google", "#4285f4"), ("Meta", "meta", "#2b8cff"), ("Shopify", "shopify", "#95bf47"), ("Instagram", "instagram", "#ff4f8b"),
              ("Semrush", "semrush", "#ff642d"), ("Stripe", "stripe", "#8b85ff"), ("LinkedIn", "linkedin", "#3b9be8"), ("YouTube", "youtube", "#ff3b3b"),
@@ -260,8 +283,10 @@ def page(lang):
 
 <section class="voices light" id="voices">
   <div class="wrap center rv"><div class="eyebrow">{t("Testimonials", "Testimonios")}</div><h2>{t("What our clients say", "Lo que dicen nuestros clientes")}</h2></div>
-  <div class="voice-track">{quote_html}</div>
-  <div class="arrows"><button type="button" data-vprev aria-label="{t("Previous", "Anterior")}">←</button><button type="button" data-vnext aria-label="{t("Next", "Siguiente")}">→</button></div>
+  <div class="wrap">
+    <div class="wall">{quote_html}</div>
+    <p class="center wall-more"><button type="button" class="btn btn-o dark" id="wall-more">{t("Load more", "Ver más testimonios")}</button></p>
+  </div>
 </section>
 
 <section class="work light" id="work">
