@@ -356,6 +356,9 @@ def inner(d):
 def write(rel, doc):
     f = ROOT / rel / "index.html"
     f.parent.mkdir(parents=True, exist_ok=True)
+    # rutas relativas: así funciona en el dominio, en GitHub Pages (subcarpeta) y en local
+    up = "../" * len([x for x in rel.split("/") if x]) or "./"
+    doc = re.sub(r'(?<![\w-])(href|src|action)="/(?!/)', lambda m: f'{m[1]}="{up}', doc)
     f.write_text(doc, encoding="utf-8", newline="\n")
 
 
