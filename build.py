@@ -108,17 +108,32 @@ def page(lang):
         ("Dimiter Marinov", "+320%", t("online class enrollment within the first 3 months, with students from more than 12 countries.", "en inscripciones a clases en línea en los primeros 3 meses, con estudiantes de más de 12 países.")),
     ]
     role = t("Case result", "Resultado del caso")
+    # resultados completos publicados en cada caso (tarjetas largas)
+    stories = [
+        ("Villazzo", t("Over the first 6 months:\nDirect booking inquiries increased 165%, thanks to better landing pages, simpler forms and stronger calls to action.\nReturn on ad spend hit 4.2x, from 1.8x before.\nCost per acquisition dropped 40%.\nAverage booking value increased 22%.\nGoogle reviews went from 3.8 to 4.7 stars.", "En los primeros 6 meses:\nLas consultas de reserva directa subieron 165%, con mejores páginas de aterrizaje, formularios simples y llamados a la acción claros.\nEl retorno de la pauta llegó a 4.2x, desde 1.8x.\nEl costo por adquisición bajó 40%.\nEl valor promedio de reserva subió 22%.\nLas reseñas en Google pasaron de 3.8 a 4.7 estrellas.")),
+        ("Walker Accounting", t("Within the first quarter:\nNew client inquiries tripled, from about 12 to 38 per month.\nResponse time dropped from 24 hours to under 2 minutes.\nWebsite conversion rate increased 85%.\nGoogle reviews went from 12 to 47.\n40% of new clients now come from inquiries made outside business hours.", "En el primer trimestre:\nLas consultas de clientes nuevos se triplicaron, de unas 12 a 38 al mes.\nEl tiempo de respuesta bajó de 24 horas a menos de 2 minutos.\nLa conversión del sitio subió 85%.\nLas reseñas en Google pasaron de 12 a 47.\n40% de los clientes nuevos llegan ahora fuera del horario de oficina.")),
+        ("Margarita Bravo", t("Within 90 days of launch:\nWebsite traffic increased 240%.\nQualified inquiries tripled, with higher average project values.\nResponse time dropped from 2 days to under 2 minutes.\nSocial media engagement went up 310%.\nFor the first time in her career, Margarita had to start a waitlist.", "A 90 días del lanzamiento:\nEl tráfico del sitio subió 240%.\nLas consultas calificadas se triplicaron, con proyectos de mayor valor.\nEl tiempo de respuesta bajó de 2 días a menos de 2 minutos.\nLa interacción en redes subió 310%.\nPor primera vez en su carrera, Margarita tuvo que abrir lista de espera.")),
+        ("Living &amp; Inspire", t("Within 6 months:\nOrganic traffic grew 180%.\nEngagement rate increased 95%.\nNewsletter subscribers grew 2.5x.\nSocial following doubled.\nAd revenue increased 60%.", "En 6 meses:\nEl tráfico orgánico creció 180%.\nLa interacción subió 95%.\nLos suscriptores del boletín se multiplicaron por 2.5.\nLos seguidores en redes se duplicaron.\nLos ingresos por publicidad subieron 60%.")),
+        ("Dimiter Marinov", t("From local word of mouth to a global operation:\nOnline class enrollment up 320% in the first 3 months.\n5x more mentoring inquiries through the website.\nStudents from more than 12 countries.\nAutomated systems handle inquiries 24/7.", "Del voz a voz local a una operación global:\nInscripciones a clases en línea +320% en los primeros 3 meses.\n5 veces más consultas de mentoría desde el sitio.\nEstudiantes de más de 12 países.\nLas consultas se atienden automáticamente 24/7.")),
+    ]
+    # foto del proyecto de cada cliente como avatar
+    faces = {"Margarita Bravo": "margarita-bravo.jpg", "Ricardo Alvarez": "villazzo-1.jpg", "Villazzo": "villazzo-2.jpg",
+             "Elena Vasquez": "living-inspire-1.jpg", "Living &amp; Inspire": "living-inspire-detail.jpg",
+             "David Walker": "walker-accounting.jpg", "Walker Accounting": "walker-accounting-detail.jpg", "Dimiter Marinov": "dimiter-marinov.webp"}
 
 
-    def card(q, name, job):
-        initials = "".join(w[0] for w in name.replace("&amp; ", "").split()[:2])
-        return (f'<article class="say"><div class="who"><i aria-hidden="true">{initials}</i><div><b>{name}</b><span>{job}</span></div></div>'
-                f'<p>{q}</p><button type="button" class="more" hidden>{t("Read more", "Leer más")}</button></article>')
+    def card(text, name, job, photo=""):
+        face = f'<img src="{base.replace("es/", "")}portfolio/{faces[name]}" alt="" loading="lazy">'
+        top = (f'<img class="cover" src="https://images.unsplash.com/photo-{photo}?w=600&h=420&fit=crop&q=72&auto=format" alt="" loading="lazy">' if photo else "")
+        return (f'<article class="say">{top}<div class="who">{face}<div><b>{name}</b><span>{job}</span></div></div>'
+                f'<p>{text}</p><button type="button" class="more" hidden>{t("Read more", "Leer más")}</button></article>')
 
 
-    cards = [card(*q) for q in quotes]
-    for i, (name, figure, text) in enumerate(results):
-        cards.insert(i * 2 + 1, card(f'<strong class="stat">{figure}</strong>{text}', name, role))
+    q = [card(f"“{text}”", name, job) for text, name, job in quotes]
+    people = ["1556761175-5973dc0f32e7", "1521737604893-d14cc237f11d", "1542744173-8e7e53415bb0", "1600880292203-757bb62b4baf", "1522071820081-009f0129c71c"]
+    r = [card(f'<strong class="stat">{figure}</strong>{text}', name, role, ph) for (name, figure, text), ph in zip(results, people)]
+    long = [card(text, name, t("The full story", "El caso completo")) for name, text in stories]
+    cards = [q[0], r[0], long[1], q[1], long[0], q[3], r[2], long[2], q[2], r[1], q[4], long[3], r[3], q[5], long[4], r[4]]
     quote_html = "".join(cards)
 
     tools = [("Google", "google", "#4285f4"), ("Meta", "meta", "#2b8cff"), ("Shopify", "shopify", "#95bf47"), ("Instagram", "instagram", "#ff4f8b"),
@@ -135,12 +150,12 @@ def page(lang):
         (t("Follow up & close", "Da seguimiento y cierra"), t("Automations and lead handling that stop opportunities from slipping away.", "Automatizaciones y manejo de prospectos para que no se escape ninguna oportunidad.")),
         (t("Retain & refer", "Retén y refiere"), t("Turn client wins into repeat business, reviews and referrals.", "Convierte cada cliente satisfecho en recompra, reseñas y referidos.")),
     ]
-    shot = "https://images.unsplash.com/photo-{}?w=900&h=900&fit=crop&q=75&auto=format"
-    stage_photos = ["1460925895917-afdab827c52f", "1629909613654-28e377c37b09", "1556742049-0cfed4f6a45d",
-                    "1553877522-43269d4ea984", "1517248135467-4c7edcad34c4"]
+    shot = "https://images.unsplash.com/photo-{}?w=1400&h=800&fit=crop&q=75&auto=format"
+    stage_photos = ["1551836022-d5d88e9218df", "1600880292089-90a7e086ee0c", "1556742049-0cfed4f6a45d",
+                    "1522071820081-009f0129c71c", "1600880292203-757bb62b4baf"]
     stage_html = "".join(
-        f'<div class="stage"><div class="info"><span class="num">{i}</span><h3>{h}</h3><p>{p}</p></div>'
-        f'<div class="photo"><img src="{shot.format(ph)}" alt="" loading="lazy" decoding="async"></div></div>'
+        f'<div class="stage"><div class="photo"><img src="{shot.format(ph)}" alt="" loading="lazy" decoding="async"></div>'
+        f'<div class="info"><span class="num">{i}</span><h3>{h}</h3><p>{p}</p></div></div>'
         for i, ((h, p), ph) in enumerate(zip(stages, stage_photos), 1))
     track_html = "".join(f'<button type="button" aria-label="{h}">{h}</button>' for h, _ in stages)
 
@@ -299,8 +314,8 @@ def page(lang):
 <section class="voices light" id="voices">
   <div class="wrap center rv"><div class="eyebrow">{t("Testimonials", "Testimonios")}</div><h2>{t("What our clients say", "Lo que dicen nuestros clientes")}</h2></div>
   <div class="wrap">
-    <div class="wall">{quote_html}</div>
-    <p class="center wall-more"><button type="button" class="btn btn-o dark" id="wall-more">{t("Load more", "Ver más testimonios")}</button></p>
+    <div class="wall-box"><div class="wall">{quote_html}</div>
+    <div class="wall-more"><button type="button" id="wall-more">{t("Load more", "Ver más")}</button></div></div>
   </div>
 </section>
 

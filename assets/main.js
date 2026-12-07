@@ -164,17 +164,31 @@
     setInterval(tickClock, 1000);
   }
 
-  // mosaico de testimonios: recorta los largos y carga el resto bajo demanda
+  // mosaico de testimonios: columnas equilibradas, textos recortados y "ver más"
   const wall = $('.wall');
   if (wall) {
-    const check = () => $$('.say', wall).forEach(c => {
+    const box = wall.parentElement, cards = $$('.say', wall);
+    let count = 0;
+    const clip = () => cards.forEach(c => {
       const text = $('p', c), more = $('.more', c);
       if (!c.classList.contains('open')) more.hidden = text.scrollHeight <= text.clientHeight + 2;
     });
+    const layout = () => {
+      const w = wall.clientWidth, n = w >= 1000 ? 4 : w >= 720 ? 3 : w >= 500 ? 2 : 1;
+      if (n !== count) {
+        count = n;
+        const cols = Array.from({ length: n }, () => Object.assign(document.createElement('div'), { className: 'col' }));
+        wall.replaceChildren(...cols);
+        cards.forEach(c => cols.reduce((a, b) => b.offsetHeight < a.offsetHeight ? b : a).append(c));
+        wall.classList.add('cols');
+      }
+      clip();
+    };
     $$('.more', wall).forEach(b => b.addEventListener('click', () => { b.closest('.say').classList.add('open'); b.hidden = true; }));
-    $('#wall-more').addEventListener('click', e => { wall.classList.add('all'); e.target.closest('.wall-more').remove(); check(); });
-    addEventListener('resize', check);
-    document.fonts.ready.then(check);
+    $('#wall-more').addEventListener('click', () => { box.classList.add('all'); $('.wall-more', box).remove(); });
+    layout();
+    document.fonts.ready.then(() => { count = 0; layout(); });
+    addEventListener('resize', layout);
   }
 
   // brillo que sigue al cursor en las tarjetas de sectores
