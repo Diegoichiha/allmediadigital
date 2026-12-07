@@ -151,6 +151,39 @@
   mark();
   }
 
+  // cuenta regresiva al cierre del mes
+  const clock = $('.countdown');
+  if (clock) {
+    const tickClock = () => {
+      const now = new Date(), end = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      let s = Math.max(0, Math.floor((end - now) / 1000));
+      const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+      clock.textContent = `${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s % 60).padStart(2, '0')}s`;
+    };
+    tickClock();
+    setInterval(tickClock, 1000);
+  }
+
+  // carrusel de testimonios
+  const voices = $('.voice-track');
+  if (voices) {
+    const items = $$('blockquote', voices);
+    let at = 0, auto, inView = false;
+    const mid = el => el.offsetLeft + el.offsetWidth / 2;
+    const sync = () => {
+      const c = voices.scrollLeft + voices.clientWidth / 2;
+      at = items.reduce((best, el, i) => Math.abs(mid(el) - c) < Math.abs(mid(items[best]) - c) ? i : best, 0);
+      items.forEach((el, i) => el.classList.toggle('on', i === at));
+    };
+    const show = i => voices.scrollTo({ left: mid(items[(i + items.length) % items.length]) - voices.clientWidth / 2, behavior: calm ? 'auto' : 'smooth' });
+    const run = () => { clearInterval(auto); if (!calm && inView) auto = setInterval(() => show(at + 1), 7000); };
+    voices.addEventListener('scroll', sync, { passive: true });
+    $('[data-vprev]').addEventListener('click', () => { show(at - 1); run(); });
+    $('[data-vnext]').addEventListener('click', () => { show(at + 1); run(); });
+    sync();
+    new IntersectionObserver(es => { inView = es[0].isIntersecting; run(); }).observe(voices);
+  }
+
   // login notice and one-time audit popup
   const login = $('#login'), offer = $('#offer');
   $$('.login').forEach(b => b.addEventListener('click', () => { setMenu(false); login.showModal(); }));

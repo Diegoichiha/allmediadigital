@@ -56,6 +56,28 @@ def page(lang):
         extra = f"<span>{sub}</span>" if sub else ""
         slide_html += f'<figure class="slide">{media}<figcaption><small>{tag}</small><b>{title}</b>{extra}</figcaption></figure>'
 
+    # ---------- secciones del referente (las marcadas como ejemplo se ajustan con contenido real) ----------
+    sample = f'<span class="sample">{t("Sample content · to be confirmed", "Contenido de ejemplo · por confirmar")}</span>'
+    press = "".join(f"<li>{t('Media outlet', 'Medio')} {n}</li>" for n in range(1, 6))
+
+    U = "https://images.unsplash.com/photo-{}?w=600&h=750&fit=crop&q=75&auto=format"
+    team = [
+        (a + "slides/santi.webp", "Santi Sosa", t("Founder · Growth strategy", "Fundador · Estrategia de crecimiento")),
+        (U.format("1460925895917-afdab827c52f"), t("Name to confirm", "Nombre por confirmar"), t("Search and local SEO", "Búsqueda y SEO local")),
+        (U.format("1552664730-d307ca884978"), t("Name to confirm", "Nombre por confirmar"), t("Paid media and content", "Pauta y contenido")),
+        (U.format("1553877522-43269d4ea984"), t("Name to confirm", "Nombre por confirmar"), t("AI and automation", "IA y automatización")),
+    ]
+    team_html = "".join(f'<figure class="rv"><img src="{src}" alt="" loading="lazy"><figcaption><b>{n}</b><span>{r}</span></figcaption></figure>' for src, n, r in team)
+
+    quotes = [
+        (t("They mapped our entire customer journey and found gaps we didn't even know existed. Three weeks later, we had a system running that we didn't have to think about.", "Mapearon todo el recorrido de nuestro cliente y encontraron brechas que ni sabíamos que existían. Tres semanas después, teníamos un sistema funcionando en el que no teníamos que pensar."), "Margarita Bravo", t("Founder & Principal Designer", "Fundadora y diseñadora principal")),
+        (t("We were spending a fortune on ads with mediocre results. ADM rebuilt our entire funnel and the numbers speak for themselves: more bookings, lower cost, better clients.", "Gastábamos una fortuna en pauta con resultados mediocres. ADM reconstruyó todo nuestro embudo y las cifras hablan solas: más reservas, menor costo y mejores clientes."), "Ricardo Alvarez", t("Director of Marketing, Villazzo", "Director de marketing, Villazzo")),
+        (t("They understood our voice immediately. The new brand identity and content system didn't just look better, it finally felt like us. And the numbers followed.", "Entendieron nuestra voz de inmediato. La nueva identidad y el sistema de contenido no solo se veían mejor: por fin se sentían nuestros. Y las cifras acompañaron."), "Elena Vasquez", t("Editor-in-Chief, Living & Inspire", "Editora en jefe, Living & Inspire")),
+        (t("I was skeptical about AI handling our initial client communications. But it sounds exactly like us, answers tax questions accurately, and books consultations while I sleep.", "Dudaba de que la IA atendiera el primer contacto con clientes. Pero suena igual a nosotros, responde con precisión las preguntas de impuestos y agenda consultas mientras duermo."), "David Walker", t("CPA, Founder, Walker Accounting", "Contador, fundador de Walker Accounting")),
+        (t("They understood my vision immediately. I needed a digital home that reflected my career and my teaching, as personal as my one-on-one sessions. They delivered exactly that.", "Entendieron mi visión de inmediato. Necesitaba una casa digital que reflejara mi carrera y mi enseñanza, tan personal como mis sesiones individuales. Eso me entregaron."), "Dimiter Marinov", t("Actor & Acting Coach", "Actor y coach de actuación")),
+    ]
+    quote_html = "".join(f'<blockquote><p>“{q}”</p><footer><b>{n}</b><span>{r}</span></footer></blockquote>' for q, n, r in quotes)
+
     tools = ["Google", "Meta", "Shopify", "Instagram", "Semrush", "Stripe", "LinkedIn", "YouTube", "Anthropic", "OpenAI", "Figma", "Netlify"]
     tool_list = "".join(f"<li>{x}</li>" for x in tools)
 
@@ -166,7 +188,7 @@ def page(lang):
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
-<div class="promo">{t("Free 48-hour audit of your customer journey", "Auditoría gratuita del recorrido de tu cliente en 48 horas")}<a href="{audit}">{t("Request it →", "Pídela →")}</a><button type="button" aria-label="{t("Close", "Cerrar")}">×</button></div>
+<div class="promo">{t("This month's free audit slots close in", "Los cupos de auditoría gratis de este mes cierran en")} <span class="countdown" aria-live="off"></span><a href="{audit}">{t("Request it →", "Pídela →")}</a><button type="button" aria-label="{t("Close", "Cerrar")}">×</button></div>
 <header>
   <div class="wrap bar">
     <a class="logo" href="{base}" aria-label="All Digital Media"><img src="{a}adm-logo.png" alt="All Digital Media" width="97" height="48"></a>
@@ -202,6 +224,10 @@ def page(lang):
   </div>
 </section>
 
+<section class="press">
+  <div class="wrap center rv"><div class="eyebrow">{t("Featured in", "Nos han mencionado en")}</div><ul>{press}</ul>{sample}</div>
+</section>
+
 <section class="demo" id="system">
   <div class="wrap center rv"><div class="eyebrow">{t("The system", "El sistema")}</div><h2>{t("Learn the path from attention to revenue", "El camino de la atención al ingreso")}</h2></div>
   <div class="wrap"><div class="player rv"><div class="screen">{stage_html}</div><div class="controls"><button type="button" class="play" aria-label="{t("Play or pause", "Reproducir o pausar")}">❚❚</button><div class="tracks">{track_html}</div></div></div></div>
@@ -211,6 +237,17 @@ def page(lang):
 <section class="topics" id="topics">
   <div class="wrap center rv"><div class="eyebrow">{t("Topics", "Temas")}</div><h2>{t("What you'll learn", "Qué vas a aprender")}</h2></div>
   <div class="rail rv"><ul>{topic_html}</ul></div>
+</section>
+
+<section class="team" id="team">
+  <div class="wrap center rv"><div class="eyebrow">{t("Your mentors", "Tus mentores")}</div><h2>{t("Learn from the people who run the system", "Aprende de quienes operan el sistema")}</h2>{sample}</div>
+  <div class="wrap team-grid">{team_html}</div>
+</section>
+
+<section class="voices light" id="voices">
+  <div class="wrap center rv"><div class="eyebrow">{t("Testimonials", "Testimonios")}</div><h2>{t("What our clients say", "Lo que dicen nuestros clientes")}</h2></div>
+  <div class="voice-track">{quote_html}</div>
+  <div class="arrows"><button type="button" data-vprev aria-label="{t("Previous", "Anterior")}">←</button><button type="button" data-vnext aria-label="{t("Next", "Siguiente")}">→</button></div>
 </section>
 
 <section class="work light" id="work">
@@ -241,12 +278,26 @@ def page(lang):
   </div>
 </section>
 
+<section class="cert">
+  <div class="wrap cert-grid">
+    <div class="rv"><div class="eyebrow">{t("Certificate", "Certificado")}</div><h2>{t("Show what you learned", "Demuestra lo que aprendiste")}</h2><p>{t("Complete the growth basics track and receive a certificate with your name and business.", "Completa la ruta de bases de crecimiento y recibe un certificado con tu nombre y tu negocio.")}</p>{sample}</div>
+    <div class="diploma rv"><img src="{a}adm-logo.png" alt="All Digital Media" loading="lazy"><small>{t("Certificate of completion", "Certificado de finalización")}</small><b>{t("Your name here", "Tu nombre aquí")}</b><span>{t("Growth Foundations: marketing and applied AI", "Bases de crecimiento: marketing e IA aplicada")}</span><i>Santi Sosa</i></div>
+  </div>
+</section>
+
 <section class="compare">
   <div class="wrap"><h2 class="center rv">{t("Scattered marketing wasn't built for the AI era", "El marketing disperso no sirve en la era de la IA")}</h2>
     <div class="vs">
       <div class="old rv"><h3>{t("The vendor stack", "Proveedores sueltos")}</h3><ul>{"".join(f"<li>{x}</li>" for x in old)}</ul></div>
       <div class="new rv"><h3>All Digital Media</h3><ul>{"".join(f"<li>{x}</li>" for x in new)}</ul><a class="btn btn-a" href="{audit}">{free} <i>→</i></a></div>
     </div>
+  </div>
+</section>
+
+<section class="guarantee">
+  <div class="wrap guar rv">
+    <div class="seal" aria-hidden="true"><b>30</b><span>{t("days", "días")}</span></div>
+    <div><div class="eyebrow">{t("Our guarantee", "Nuestra garantía")}</div><h2>{t("30-day money-back guarantee", "Garantía de devolución de 30 días")}</h2><p>{t("If in your first 30 days you don't see a clear plan and real work in motion, we refund your first month.", "Si en tus primeros 30 días no ves un plan claro y trabajo real en marcha, te devolvemos el primer mes.")}</p>{sample}</div>
   </div>
 </section>
 
