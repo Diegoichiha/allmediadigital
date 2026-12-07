@@ -21,4 +21,4 @@ Los formularios usan Netlify Forms con los mismos nombres del sitio actual.
 - Enlace del portal de clientes, si existe ("Log in" muestra "próximamente").
 - Versiones en español de casos y artículos, que hoy solo están en inglés.
 - No se migraron las páginas sin enlace en la navegación (propuestas, landings, precios, `home-v2`).
-- Sectores, equipos por especialidad e informe de auditoría: texto redactado para el rediseño, por validar. Con medios, equipo o testimonios reales se reemplazan en `build.py`.
+- Sectores y equipos por especialidad: texto redactado para el rediseño, por validar. Con medios, equipo o testimonios reales se reemplazan en `build.py`.

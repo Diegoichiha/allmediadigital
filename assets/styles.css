@@ -397,23 +397,13 @@ a.g-btn:hover{background:var(--accent-2)}
 .wall-more button{width:min(252px,80%);padding:15px 0;border-radius:50px;border:1px solid var(--ink);background:#fff;color:var(--ink);font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:background .25s,color .25s,transform .25s var(--ease)}
 .wall-more button:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
 @media(max-width:640px){.wall-box{max-height:860px}.wall{columns:1}}
-.cert{background:var(--paper);color:var(--ink);padding:100px 0}
-.cert p{color:var(--muted);margin-top:18px;max-width:46ch}
-.cert-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:center}
-.diploma{background:#fff;border:1px solid var(--line);outline:6px double var(--line);outline-offset:-20px;border-radius:14px;padding:56px 40px;text-align:center;display:grid;justify-items:center;gap:12px;box-shadow:0 40px 80px -40px rgba(20,30,46,.45);rotate:-2deg;transition:rotate .5s var(--ease)}
-.diploma:hover{rotate:0deg}
-.diploma img{width:120px;filter:brightness(0)}
-.diploma small{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-.diploma b{font:italic 500 clamp(28px,3.4vw,42px) var(--serif)}
-.diploma span{font-size:14px;color:var(--muted)}
-.diploma i{margin-top:18px;border-top:1px solid var(--ink);padding:8px 40px 0;font-size:13px}
 .guarantee{padding:90px 0}
 .guar{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;border:1px solid #ffffff1c;border-radius:24px;padding:48px;background:radial-gradient(60% 100% at 0 50%,var(--navy-2),transparent)}
 .guar p{color:#c4c9d6;margin-top:16px;max-width:60ch}
 .seal{width:170px;height:170px;border-radius:50%;border:2px solid var(--accent);outline:1px dashed var(--accent);outline-offset:8px;display:grid;place-content:center;text-align:center}
 .seal b{font:500 62px/1 var(--serif);color:var(--accent-2)}
 .seal span{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-@media(max-width:900px){.team-grid{grid-template-columns:repeat(2,1fr)}.cert-grid,.guar{grid-template-columns:1fr}.guar{justify-items:center;text-align:center;padding:32px 22px}}
+@media(max-width:900px){.team-grid{grid-template-columns:repeat(2,1fr)}.guar{grid-template-columns:1fr}.guar{justify-items:center;text-align:center;padding:32px 22px}}
 @media(max-width:640px){.team-grid{gap:12px}.team b{font-size:18px}}
 
 /* logos de plataformas */

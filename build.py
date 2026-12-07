@@ -347,13 +347,6 @@ def page(lang):
   </div>
 </section>
 
-<section class="cert">
-  <div class="wrap cert-grid">
-    <div class="rv"><div class="eyebrow">{t("Your report", "Tu informe")}</div><h2>{t("Leave with a plan in your name", "Llévate un plan con tu nombre")}</h2><p>{t("Your audit arrives as a report for your business: the biggest leaks ranked and a roadmap to fix them.", "Tu auditoría llega como un informe de tu negocio: las principales fugas ordenadas y la ruta para corregirlas.")}</p></div>
-    <div class="diploma rv"><img src="{a}adm-logo.png" alt="All Digital Media" loading="lazy"><small>{t("Experience audit report", "Informe de auditoría de experiencia")}</small><b>{t("Your business", "Tu negocio")}</b><span>{t("Leaks, priorities and next steps", "Fugas, prioridades y próximos pasos")}</span><i>Santi Sosa</i></div>
-  </div>
-</section>
-
 <section class="compare">
   <div class="wrap"><h2 class="center rv">{t("Scattered marketing wasn't built for the AI era", "El marketing disperso no sirve en la era de la IA")}</h2>
     <div class="vs">
