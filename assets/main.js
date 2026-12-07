@@ -21,11 +21,75 @@
   burger.addEventListener('click', () => setMenu(!body.classList.contains('menu-open')));
   $$('nav.main a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
-  // reveal on scroll
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: 0, rootMargin: '0px 0px -8% 0px' });
-  $$('.rv').forEach(el => io.observe(el));
+  // entradas y salidas al hacer scroll (WAAPI: no pisa los hover ni las transiciones propias)
+  if (!calm && 'animate' in Element.prototype) {
+    const groups = [
+      ['.center > .eyebrow, .center > h2, .compare h2, .faq h2', 'focus'],
+      ['.band-box, .player, .rail, .work-track, .arrows, .demo > p, .blog .wrap > p', 'up'],
+      ['.press li, .team figure, .say, .post, .foot > *', 'zoom'],
+      ['.feature .copy, .vs .old, .guar .seal, .founder > img, .faq h2 ~ * details, .audit > div:first-child', 'left'],
+      ['.feature .visual, .vs .new, .guar > div:last-child, .founder > div, .audit > :last-child', 'right'],
+      ['.faq details', 'up'],
+      ['.inner-main .g-card, .inner-main .inner .wrap > *:not(.g-grid)', 'up']
+    ];
+    const from = {
+      up: { translate: '0 56px', scale: '.97' },
+      zoom: { translate: '0 40px', scale: '.86' },
+      left: { translate: '-70px 0', scale: '.98' },
+      right: { translate: '70px 0', scale: '.98' },
+      focus: { translate: '0 30px', scale: '1.04' }
+    };
+    const kind = new Map();
+    groups.forEach(([sel, k]) => $$(sel).forEach(el => { if (!kind.has(el)) kind.set(el, k); }));
+    // un contenedor que ya tiene hijos animados no se anima dos veces
+    const els = [...kind.keys()].filter(el => ![...kind.keys()].some(o => o !== el && el.contains(o)));
+    const state = new Map();
+    const hidden = (el, above) => {
+      const f = from[kind.get(el)];
+      const [x, y = '0px'] = f.translate.split(' ');
+      return { opacity: 0, translate: `${x} ${above && y !== '0' ? '-' + y : y}`, scale: f.scale, filter: 'blur(8px)' };
+    };
+    const shown = { opacity: 1, translate: '0 0', scale: '1', filter: 'blur(0px)' };
+    const set = (el, visible, above) => {
+      if (state.get(el) === visible) return;
+      const first = !state.has(el);
+      state.set(el, visible);
+      el.getAnimations().filter(a => a.id === 'rv').forEach(a => a.cancel());
+      const i = [...el.parentElement.children].indexOf(el);
+      const anim = visible
+        ? el.animate([hidden(el, above), shown], { duration: 850, delay: (i % 6) * 80, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' })
+        : el.animate([first ? hidden(el, above) : shown, hidden(el, above)], { duration: first ? 1 : 420, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
+      anim.id = 'rv';
+    };
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      const above = e.boundingClientRect.top < innerHeight / 2;
+      set(e.target, e.isIntersecting, above);
+    }), { rootMargin: '-140px 0px -6% 0px' });
+    els.forEach(el => io.observe(el));
+    // al final de la página no queda recorrido: mostrar lo que esté en pantalla
+    addEventListener('scroll', () => {
+      if (scrollY + innerHeight < document.documentElement.scrollHeight - 4) return;
+      els.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 80) set(el, true); });
+    }, { passive: true });
+  }
+
+  // sello de 48 horas: cuenta desde cero cada vez que entra en pantalla
+  const seal = $('.seal b');
+  if (seal && !calm) {
+    const goal = +seal.textContent;
+    let run = 0;
+    new IntersectionObserver(es => {
+      cancelAnimationFrame(run);
+      if (!es[0].isIntersecting) return;
+      const t0 = performance.now();
+      const step = now => {
+        const p = Math.min(1, (now - t0) / 1600);
+        seal.textContent = Math.round(goal * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) run = requestAnimationFrame(step);
+      };
+      run = requestAnimationFrame(step);
+    }, { threshold: .6 }).observe(seal);
+  }
 
   // run a loop only while its section is on screen
   const whileVisible = (el, cb) => new IntersectionObserver(es => cb(es[0].isIntersecting)).observe(el);
