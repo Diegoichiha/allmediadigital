@@ -26,7 +26,7 @@
     const groups = [
       ['.center > .eyebrow, .center > h2, .compare h2, .faq h2', 'focus'],
       ['.band-box, .player, .rail, .work-track, .arrows, .demo > p, .blog .wrap > p', 'up'],
-      ['.press li, .team figure, .say, .post, .foot > *', 'zoom'],
+      ['.press li, .team figure, .say, .timeline li, .foot > *', 'zoom'],
       ['.feature .copy, .vs .old, .guar .seal, .founder > img, .faq h2 ~ * details, .audit > div:first-child', 'left'],
       ['.feature .visual, .vs .new, .guar > div:last-child, .founder > div, .audit > :last-child', 'right'],
       ['.faq details', 'up'],

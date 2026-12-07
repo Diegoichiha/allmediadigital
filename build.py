@@ -215,7 +215,18 @@ def page(lang):
         ("google-reviews-trust-factor", "Marketing", t("The trust factor: how Google reviews drive revenue", "El factor confianza: cómo las reseñas de Google generan ingresos"), t("How smart businesses turn happy customers into five-star reviews.", "Cómo los negocios inteligentes convierten clientes felices en reseñas de cinco estrellas.")),
     ]
     read = t("Read article →", "Leer artículo (en inglés) →")
-    post_html = "".join(f'<a class="post rv" href="{SITE}/blog/{slug}"><small>{cat}</small><b>{h}</b><p>{p}</p><span>{read}</span></a>' for slug, cat, h, p in posts)
+    # (icono, foto de apoyo) de cada hito
+    post_art = [
+        ('<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>', "1542744173-8e7e53415bb0"),
+        ('<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>', "1556742049-0cfed4f6a45d"),
+        ('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/>', "1600880292089-90a7e086ee0c"),
+        ('<path d="M12 3l2.700 5.600 6.100.800-4.500 4.200 1.100 6-5.400-3-5.400 3 1.100-6-4.500-4.200 6.100-.800Z"/>', "1521737604893-d14cc237f11d"),
+    ]
+    post_html = "".join(
+        f'<li><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24">{icon}</svg></span>'
+        f'<a class="post" href="{SITE}/blog/{slug}"><img src="https://images.unsplash.com/photo-{photo}?w=640&h=760&fit=crop&crop=faces&q=72&auto=format" alt="" loading="lazy" decoding="async">'
+        f'<em aria-hidden="true">{i:02d}</em><small>{cat}</small><b>{h}</b><p>{p}</p><span>{read}</span></a></li>'
+        for i, ((slug, cat, h, p), (icon, photo)) in enumerate(zip(posts, post_art), 1))
 
     old = [t("3 to 5 vendors that don't talk", "De 3 a 5 proveedores que no se hablan"), t("A different invoice from each", "Una factura distinta de cada uno"), t("No shared strategy", "Sin estrategia compartida"), t("Static monthly reports", "Informes mensuales estáticos"), t("AI tools you have to run alone", "Herramientas de IA que operas por tu cuenta"), t("Leads that slip through", "Prospectos que se escapan")]
     new = [t("One accountable team", "Un solo equipo responsable"), t("One connected system", "Un sistema conectado"), t("Weekly improvements", "Mejoras semanales"), t("Live visibility of the work", "Visibilidad del trabajo en vivo"), t("Expert-led, AI-amplified", "Dirigido por expertos, potenciado por IA"), t("Follow-up from inquiry to booking", "Seguimiento desde la consulta hasta la reserva")]
@@ -328,7 +339,7 @@ def page(lang):
 <section class="why light" aria-label="{t("Why All Digital Media", "Por qué All Digital Media")}">{why_html}</section>
 
 <section class="blog light" id="insights">
-  <div class="wrap"><div class="center rv"><div class="eyebrow">{t("Insights &amp; strategy", "Ideas y estrategia")}</div><h2>{t("Start learning today", "Empieza a aprender hoy")}</h2></div><div class="masonry">{post_html}</div>
+  <div class="wrap"><div class="center rv"><div class="eyebrow">{t("Insights &amp; strategy", "Ideas y estrategia")}</div><h2>{t("Start learning today", "Empieza a aprender hoy")}</h2></div><ol class="timeline">{post_html}</ol>
   <p class="center" style="margin-top:20px"><a class="btn btn-o dark" href="{SITE}/blog">{t("All articles", "Todos los artículos")} <i>→</i></a></p></div>
 </section>
 
