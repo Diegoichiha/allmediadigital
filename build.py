@@ -65,7 +65,23 @@ def page(lang):
     # secciones del referente
     sectors = [t("Luxury hospitality", "Hotelería de lujo"), t("Interior design", "Diseño de interiores"), t("Accounting firms", "Firmas contables"),
                t("Lifestyle media", "Medios de estilo de vida"), t("Legal", "Abogados"), t("Health &amp; dental", "Salud y odontología")]
-    press = "".join(f"<li>{x}</li>" for x in sectors)
+    sector_icons = [
+        # hotel (campana de recepción)
+        '<path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 11V8M9.5 8h5M3 21h18"/>',
+        # interiores (sillón)
+        '<path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3v-5ZM6 18v2M18 18v2"/>',
+        # contabilidad (calculadora)
+        '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',
+        # medios (revista abierta)
+        '<path d="M12 6c-2-1.600-5-2-9-1.500v14c4-.500 7-.100 9 1.500 2-1.600 5-2 9-1.500v-14c-4-.500-7-.100-9 1.500ZM12 6v14M6 9h3M6 12h3M15 9h3M15 12h3"/>',
+        # abogados (balanza)
+        '<path d="M12 4v16M7 20h10M5 7h14M5 7l-2.500 6a2.600 2.600 0 0 0 5 0L5 7ZM19 7l-2.500 6a2.600 2.600 0 0 0 5 0L19 7Z"/>',
+        # salud (corazón con pulso)
+        '<path d="M12 20s-8-4.600-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.400 12 20 12 20ZM6 12h3l1.500-2.500 3 5L15 12h3"/>',
+    ]
+    press = "".join(
+        f'<li style="--i:{i}"><i aria-hidden="true"><svg viewBox="0 0 24 24">{icon.replace("/>", " pathLength=\'1\'/>")}</svg></i><span>{name}</span></li>'
+        for i, (name, icon) in enumerate(zip(sectors, sector_icons)))
 
     U = "https://images.unsplash.com/photo-{}?w=600&h=750&fit=crop&q=75&auto=format"
     team = [

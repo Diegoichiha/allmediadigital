@@ -177,6 +177,18 @@
     document.fonts.ready.then(check);
   }
 
+  // brillo que sigue al cursor en las tarjetas de sectores
+  if (!calm) $$('.press li').forEach(li => {
+    li.addEventListener('pointermove', e => {
+      const r = li.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      li.style.setProperty('--mx', x + 'px');
+      li.style.setProperty('--my', y + 'px');
+      li.style.setProperty('--rx', ((.5 - y / r.height) * 12).toFixed(2) + 'deg');
+      li.style.setProperty('--ry', ((x / r.width - .5) * 12).toFixed(2) + 'deg');
+    });
+    li.addEventListener('pointerleave', () => { li.style.removeProperty('--rx'); li.style.removeProperty('--ry'); });
+  });
+
   // login notice and one-time audit popup
   const login = $('#login'), offer = $('#offer');
   $$('.login').forEach(b => b.addEventListener('click', () => { setMenu(false); login.showModal(); }));
