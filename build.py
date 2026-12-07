@@ -62,15 +62,17 @@ def page(lang):
         slide_html += f'<figure class="slide">{media}<figcaption><small>{tag}</small><b>{title}</b>{extra}</figcaption></figure>'
 
     # ---------- secciones del referente (las marcadas como ejemplo se ajustan con contenido real) ----------
-    sample = f'<span class="sample">{t("Sample content · to be confirmed", "Contenido de ejemplo · por confirmar")}</span>'
-    press = "".join(f"<li>{t('Media outlet', 'Medio')} {n}</li>" for n in range(1, 6))
+    # secciones del referente
+    sectors = [t("Luxury hospitality", "Hotelería de lujo"), t("Interior design", "Diseño de interiores"), t("Accounting firms", "Firmas contables"),
+               t("Lifestyle media", "Medios de estilo de vida"), t("Legal", "Abogados"), t("Health &amp; dental", "Salud y odontología")]
+    press = "".join(f"<li>{x}</li>" for x in sectors)
 
     U = "https://images.unsplash.com/photo-{}?w=600&h=750&fit=crop&q=75&auto=format"
     team = [
         (a + "slides/santi.webp", "Santi Sosa", t("Founder · Growth strategy", "Fundador · Estrategia de crecimiento")),
-        (U.format("1460925895917-afdab827c52f"), t("Name to confirm", "Nombre por confirmar"), t("Search and local SEO", "Búsqueda y SEO local")),
-        (U.format("1552664730-d307ca884978"), t("Name to confirm", "Nombre por confirmar"), t("Paid media and content", "Pauta y contenido")),
-        (U.format("1553877522-43269d4ea984"), t("Name to confirm", "Nombre por confirmar"), t("AI and automation", "IA y automatización")),
+        (U.format("1460925895917-afdab827c52f"), t("SEO team", "Equipo de SEO"), t("Search and local SEO", "Búsqueda y SEO local")),
+        (U.format("1552664730-d307ca884978"), t("Media team", "Equipo de pauta"), t("Paid media and content", "Pauta y contenido")),
+        (U.format("1553877522-43269d4ea984"), t("AI team", "Equipo de IA"), t("AI and automation", "IA y automatización")),
     ]
     team_html = "".join(f'<figure class="rv"><img src="{src}" alt="" loading="lazy"><figcaption><b>{n}</b><span>{r}</span></figcaption></figure>' for src, n, r in team)
 
@@ -81,30 +83,27 @@ def page(lang):
         (t("I was skeptical about AI handling our initial client communications. But it sounds exactly like us, answers tax questions accurately, and books consultations while I sleep.", "Dudaba de que la IA atendiera el primer contacto con clientes. Pero suena igual a nosotros, responde con precisión las preguntas de impuestos y agenda consultas mientras duermo."), "David Walker", t("CPA, Founder, Walker Accounting", "Contador, fundador de Walker Accounting")),
         (t("They understood my vision immediately. I needed a digital home that reflected my career and my teaching, as personal as my one-on-one sessions. They delivered exactly that.", "Entendieron mi visión de inmediato. Necesitaba una casa digital que reflejara mi carrera y mi enseñanza, tan personal como mis sesiones individuales. Eso me entregaron."), "Dimiter Marinov", t("Actor & Acting Coach", "Actor y coach de actuación")),
     ]
-    # tarjetas de ejemplo: sin nombres inventados, se reemplazan por testimonios reales
-    role = t("Role · Business", "Cargo · Negocio")
-    samples = [
-        t("Before this we had three vendors and no clear plan. Now we know what is being done each week and what it is for.", "Antes teníamos tres proveedores y ningún plan claro. Ahora sabemos qué se hace cada semana y para qué."),
-        t("The audit showed us we were losing calls after hours. That alone changed how we answer new clients.", "La auditoría nos mostró que perdíamos llamadas fuera de horario. Solo eso cambió la forma en que atendemos a los clientes nuevos."),
-        t("I finally understand which channel brings clients and which one only brings noise.", "Por fin entiendo qué canal trae clientes y cuál solo hace ruido."),
-        t("The follow-up is automatic and still sounds like us. My team spends its time on the people who are ready to book.", "El seguimiento es automático y aun así suena como nosotros. Mi equipo dedica el tiempo a quienes ya están listos para reservar."),
-        t("Clear explanations, no jargon. We learned why each decision was made, not just what was delivered.", "Explicaciones claras y sin tecnicismos. Aprendimos el porqué de cada decisión, no solo qué se entregó."),
-        t("Our reviews started to grow once asking for them became part of the process.", "Nuestras reseñas empezaron a crecer cuando pedirlas pasó a ser parte del proceso."),
-        t("One team, one report, one conversation. That saved us hours every month.", "Un equipo, un informe, una conversación. Eso nos ahorra horas cada mes."),
+    quotes.append((t("They didn't just build a website, they captured the feeling of walking into one of my spaces. For the first time, my online presence matches what I actually do.", "No solo hicieron un sitio web: capturaron lo que se siente entrar a uno de mis espacios. Por primera vez mi presencia en línea está a la altura de lo que hago."), "Margarita Bravo", t("On her studio's new website", "Sobre el nuevo sitio de su estudio")))
+    results = [
+        ("Villazzo", "+165%", t("direct booking inquiries in the first 6 months, with return on ad spend going from 1.8x to 4.2x.", "en consultas de reserva directa en los primeros 6 meses, y el retorno de la pauta pasó de 1.8x a 4.2x.")),
+        ("Walker Accounting", "12 → 38", t("new client inquiries per month within the first quarter, with first response under 2 minutes.", "consultas de clientes nuevos al mes en el primer trimestre, con primera respuesta en menos de 2 minutos.")),
+        ("Margarita Bravo", "3x", t("qualified inquiries within 90 days of launch, from about 8 to 24 per month.", "más consultas calificadas a 90 días del lanzamiento: de unas 8 a 24 al mes.")),
+        ("Living &amp; Inspire", "+180%", t("organic traffic within 6 months, with newsletter subscribers up 2.5x.", "de tráfico orgánico en 6 meses, y 2.5 veces más suscriptores al boletín.")),
+        ("Dimiter Marinov", "+320%", t("online class enrollment within the first 3 months, with students from more than 12 countries.", "en inscripciones a clases en línea en los primeros 3 meses, con estudiantes de más de 12 países.")),
     ]
-    cards = [(q, n, r, False) for q, n, r in quotes]
-    for i, q in enumerate(samples):
-        cards.insert(i * 2 + 1, (q, t("Client name", "Nombre del cliente"), role, True))
+    role = t("Case result", "Resultado del caso")
 
 
-    def card(q, name, job, is_sample):
-        initials = "?" if is_sample else "".join(w[0] for w in name.split()[:2])
-        flag = f'<em class="flag">{t("Sample", "Ejemplo")}</em>' if is_sample else ""
+    def card(q, name, job):
+        initials = "".join(w[0] for w in name.replace("&amp; ", "").split()[:2])
         return (f'<article class="say"><div class="who"><i aria-hidden="true">{initials}</i><div><b>{name}</b><span>{job}</span></div></div>'
-                f'<p>{q}</p><button type="button" class="more" hidden>{t("Read more", "Leer más")}</button>{flag}</article>')
+                f'<p>{q}</p><button type="button" class="more" hidden>{t("Read more", "Leer más")}</button></article>')
 
 
-    quote_html = "".join(card(*c) for c in cards)
+    cards = [card(*q) for q in quotes]
+    for i, (name, figure, text) in enumerate(results):
+        cards.insert(i * 2 + 1, card(f'<strong class="stat">{figure}</strong>{text}', name, role))
+    quote_html = "".join(cards)
 
     tools = [("Google", "google", "#4285f4"), ("Meta", "meta", "#2b8cff"), ("Shopify", "shopify", "#95bf47"), ("Instagram", "instagram", "#ff4f8b"),
              ("Semrush", "semrush", "#ff642d"), ("Stripe", "stripe", "#8b85ff"), ("LinkedIn", "linkedin", "#3b9be8"), ("YouTube", "youtube", "#ff3b3b"),
@@ -262,7 +261,7 @@ def page(lang):
 </section>
 
 <section class="press">
-  <div class="wrap center rv"><div class="eyebrow">{t("Featured in", "Nos han mencionado en")}</div><ul>{press}</ul>{sample}</div>
+  <div class="wrap center rv"><div class="eyebrow">{t("Industries we grow", "Sectores que hacemos crecer")}</div><ul>{press}</ul></div>
 </section>
 
 <section class="demo" id="system">
@@ -277,7 +276,7 @@ def page(lang):
 </section>
 
 <section class="team" id="team">
-  <div class="wrap center rv"><div class="eyebrow">{t("Your mentors", "Tus mentores")}</div><h2>{t("Learn from the people who run the system", "Aprende de quienes operan el sistema")}</h2>{sample}</div>
+  <div class="wrap center rv"><div class="eyebrow">{t("Your mentors", "Tus mentores")}</div><h2>{t("Learn from the people who run the system", "Aprende de quienes operan el sistema")}</h2></div>
   <div class="wrap team-grid">{team_html}</div>
 </section>
 
@@ -319,8 +318,8 @@ def page(lang):
 
 <section class="cert">
   <div class="wrap cert-grid">
-    <div class="rv"><div class="eyebrow">{t("Certificate", "Certificado")}</div><h2>{t("Show what you learned", "Demuestra lo que aprendiste")}</h2><p>{t("Complete the growth basics track and receive a certificate with your name and business.", "Completa la ruta de bases de crecimiento y recibe un certificado con tu nombre y tu negocio.")}</p>{sample}</div>
-    <div class="diploma rv"><img src="{a}adm-logo.png" alt="All Digital Media" loading="lazy"><small>{t("Certificate of completion", "Certificado de finalización")}</small><b>{t("Your name here", "Tu nombre aquí")}</b><span>{t("Growth Foundations: marketing and applied AI", "Bases de crecimiento: marketing e IA aplicada")}</span><i>Santi Sosa</i></div>
+    <div class="rv"><div class="eyebrow">{t("Your report", "Tu informe")}</div><h2>{t("Leave with a plan in your name", "Llévate un plan con tu nombre")}</h2><p>{t("Your audit arrives as a report for your business: the biggest leaks ranked and a roadmap to fix them.", "Tu auditoría llega como un informe de tu negocio: las principales fugas ordenadas y la ruta para corregirlas.")}</p></div>
+    <div class="diploma rv"><img src="{a}adm-logo.png" alt="All Digital Media" loading="lazy"><small>{t("Experience audit report", "Informe de auditoría de experiencia")}</small><b>{t("Your business", "Tu negocio")}</b><span>{t("Leaks, priorities and next steps", "Fugas, prioridades y próximos pasos")}</span><i>Santi Sosa</i></div>
   </div>
 </section>
 
@@ -335,8 +334,8 @@ def page(lang):
 
 <section class="guarantee">
   <div class="wrap guar rv">
-    <div class="seal" aria-hidden="true"><b>30</b><span>{t("days", "días")}</span></div>
-    <div><div class="eyebrow">{t("Our guarantee", "Nuestra garantía")}</div><h2>{t("30-day money-back guarantee", "Garantía de devolución de 30 días")}</h2><p>{t("If in your first 30 days you don't see a clear plan and real work in motion, we refund your first month.", "Si en tus primeros 30 días no ves un plan claro y trabajo real en marcha, te devolvemos el primer mes.")}</p>{sample}</div>
+    <div class="seal" aria-hidden="true"><b>48</b><span>{t("hours", "horas")}</span></div>
+    <div><div class="eyebrow">{t("Our commitment", "Nuestro compromiso")}</div><h2>{t("No risk to get started", "Empiezas sin riesgo")}</h2><p>{t("Your audit is delivered in 48 hours. No credit card, no contract and no forced sales call, and it is yours to keep.", "Recibes tu auditoría en 48 horas. Sin tarjeta, sin contrato y sin llamada de ventas obligatoria, y es tuya.")}</p></div>
   </div>
 </section>
 
