@@ -446,5 +446,19 @@ a.g-btn:hover{background:var(--accent-2)}
   .stage .info{top:auto;bottom:0;translate:none;padding:22px}
   .stage .num{font-size:48px;margin-bottom:8px}
 }
-.say .cover{width:calc(100% + 32px);max-width:none;margin:-16px -16px 16px;aspect-ratio:10/7;object-fit:cover;border-radius:8px 8px 0 0}
 .say .stat{display:block;font:500 40px/1.1 var(--serif);color:var(--accent);margin-bottom:6px}
+/* tarjetas destacadas: foto a sangre con degradado */
+.say:has(.cover){position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:440px;padding:20px;border-radius:14px;background:var(--night);color:#fff;box-shadow:0 24px 44px -26px rgba(20,30,46,.6)}
+.say .cover{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.say:has(.cover)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,11,22,.05) 20%,rgba(6,11,22,.55) 48%,rgba(6,11,22,.92) 76%,rgba(6,11,22,.98))}
+.say:has(.cover)::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #ffffff26;pointer-events:none;transition:border-color .35s}
+.say:has(.cover):hover{transform:translateY(-6px);box-shadow:0 30px 50px -24px rgba(212,113,58,.55)}
+.say:has(.cover):hover .cover{transform:scale(1.07)}
+.say:has(.cover):hover::after{border-color:var(--accent)}
+.say:has(.cover) p{order:1;color:#e9e2da!important}
+.say:has(.cover) .stat{font-size:56px;line-height:1;color:var(--accent-2);margin-bottom:10px}
+.say:has(.cover) .more{order:2}
+.say:has(.cover) .who{order:3;margin:18px 0 0;padding-top:16px;border-top:1px solid #ffffff2e;gap:12px}
+.say:has(.cover) .who img{border:2px solid var(--accent)}
+.say:has(.cover) .who b{color:#fff}
+.say:has(.cover) .who span{color:#c4c9d6}

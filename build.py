@@ -124,7 +124,7 @@ def page(lang):
 
     def card(text, name, job, photo=""):
         face = f'<img src="{base.replace("es/", "")}portfolio/{faces[name]}" alt="" loading="lazy">'
-        top = (f'<img class="cover" src="https://images.unsplash.com/photo-{photo}?w=600&h=420&fit=crop&q=72&auto=format" alt="" loading="lazy">' if photo else "")
+        top = (f'<img class="cover" src="https://images.unsplash.com/photo-{photo}?w=600&h=880&fit=crop&crop=faces&q=72&auto=format" alt="" loading="lazy">' if photo else "")
         return (f'<article class="say">{top}<div class="who">{face}<div><b>{name}</b><span>{job}</span></div></div>'
                 f'<p>{text}</p><button type="button" class="more" hidden>{t("Read more", "Leer más")}</button></article>')
 
