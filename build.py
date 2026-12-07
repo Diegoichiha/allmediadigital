@@ -1,0 +1,291 @@
+# -*- coding: utf-8 -*-
+"""Genera index.html (inglés) y es/index.html (español).  Uso: python build.py"""
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+SITE = "https://alldigitalmedia.com"
+
+ICONS = {
+    "ai": '<rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 12h4"/>',
+    "search": '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 6 6M7.5 12l2-2.5 2 1.5 2.5-3"/>',
+    "ads": '<path d="M3 10v4l13 5V5L3 10ZM6 15v5h3v-4M19 9a4 4 0 0 1 0 6"/>',
+    "content": '<path d="M4 20l4-1L20 7l-3-3L5 16l-1 4ZM14 7l3 3M12 20h9"/>',
+    "star": '<path d="m12 3 2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.100 1.2-6.2L3 9.600l6.3-.8L12 3Z"/>',
+    "phone": '<path d="M5 3h4l2 5-3 2a13 13 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/>',
+    "flow": '<rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M10 6h5a2.500 2.500 0 0 1 2.5 2.5V15"/>',
+    "web": '<rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 9h20M6 13h7M6 16h4"/>',
+    "mail": '<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m4 7 8 6 8-6"/>',
+    "chart": '<path d="M4 20V4M4 20h17M8 16v-4M12 16V8M16 16v-6M20 16V6"/>',
+}
+
+
+def svg(k):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>'
+
+
+def page(lang):
+    es = lang == "es"
+    t = lambda en, sp: sp if es else en
+    base = "../" if es else ""
+    a = base + "assets/"
+    other_en, other_es = ("../", "./") if es else ("./", "es/")
+    audit = "#audit"
+
+    # ---------- hero ----------
+    words = t("Learn how to grow your *business*", "Aprende cómo hacer crecer tu *negocio*").split()
+    h1 = " ".join(
+        f'<span class="w"><span style="--i:{i}">' + (f"<em>{w.strip('*')}</em>" if w.startswith("*") else w) + "</span></span>"
+        for i, w in enumerate(words))
+
+    slides = [
+        ("img", "santi-sosa.webp", t("Founder-led", "Liderado por su fundador"), "Santi Sosa", t("Founder of All Digital Media", "Fundador de All Digital Media")),
+        ("art", ("g1", "ai"), t("Applied AI", "IA aplicada"), t("AI that answers, qualifies and follows up", "IA que responde, califica y da seguimiento"), ""),
+        ("img", "villazzo-1.jpg", t("Our work", "Nuestro trabajo"), "Villazzo", t("Luxury villa rentals in Miami", "Alquiler de villas de lujo en Miami")),
+        ("art", ("g2", "search"), t("Get found", "Que te encuentren"), t("Search and local SEO that brings demand", "Búsqueda y SEO local que traen demanda"), ""),
+        ("img", "living-inspire-1.jpg", t("Our work", "Nuestro trabajo"), "Living &amp; Inspire", t("Content and visual identity", "Contenido e identidad visual")),
+        ("art", ("g3", "ads"), t("Paid media", "Pauta digital"), t("Campaigns built on buying intent", "Campañas basadas en intención de compra"), ""),
+        ("img", "margarita-bravo.jpg", t("Our work", "Nuestro trabajo"), "Margarita Bravo", t("Luxury interior design studio", "Estudio de diseño de interiores de lujo")),
+    ]
+    slide_html = ""
+    for kind, src, tag, title, sub in slides:
+        media = f'<img src="{a}{src}" alt="" draggable="false">' if kind == "img" else f'<div class="art {src[0]}">{svg(src[1])}</div>'
+        extra = f"<span>{sub}</span>" if sub else ""
+        slide_html += f'<figure class="slide">{media}<figcaption><small>{tag}</small><b>{title}</b>{extra}</figcaption></figure>'
+
+    tools = ["Google", "Meta", "Shopify", "Instagram", "Semrush", "Stripe", "LinkedIn", "YouTube", "Anthropic", "OpenAI", "Figma", "Netlify"]
+    tool_list = "".join(f"<li>{x}</li>" for x in tools)
+
+    # ---------- system demo ----------
+    stages = [
+        (t("Get found", "Que te encuentren"), t("Search, local SEO, paid campaigns and content that put you in front of people who are already looking.", "Búsqueda, SEO local, pauta y contenido que te ponen frente a quienes ya te están buscando.")),
+        (t("Build trust", "Genera confianza"), t("Website, messaging, reviews and positioning that make choosing you easy.", "Sitio web, mensajes, reseñas y posicionamiento para que elegirte sea fácil.")),
+        (t("Convert intent", "Convierte la intención"), t("Pages, forms, calls to action and a booking flow without friction.", "Páginas, formularios, llamados a la acción y una reserva sin fricción.")),
+        (t("Follow up & close", "Da seguimiento y cierra"), t("Automations and lead handling that stop opportunities from slipping away.", "Automatizaciones y manejo de prospectos para que no se escape ninguna oportunidad.")),
+        (t("Retain & refer", "Retén y refiere"), t("Turn client wins into repeat business, reviews and referrals.", "Convierte cada cliente satisfecho en recompra, reseñas y referidos.")),
+    ]
+    stage_html = "".join(f'<div class="stage"><span class="num">{i}</span><div><h3>{h}</h3><p>{p}</p></div></div>' for i, (h, p) in enumerate(stages, 1))
+    track_html = "".join(f'<button type="button" aria-label="{h}">{h}</button>' for h, _ in stages)
+
+    # ---------- topics ----------
+    topics = [
+        ("g1", "ai", t("AI", "IA"), t("AI agents for your business", "Agentes de IA para tu negocio"), t("Where they help, where they don't, and how to start.", "Dónde ayudan, dónde no y cómo empezar.")),
+        ("g2", "search", "SEO", t("Local SEO that gets you chosen", "SEO local para que te elijan"), t("Show up on the map when intent is high.", "Aparece en el mapa cuando hay intención de compra.")),
+        ("g3", "ads", t("Ads", "Pauta"), t("Paid campaigns without waste", "Campañas pagas sin desperdicio"), t("Test with purpose and read what matters.", "Prueba con propósito y mira lo que importa.")),
+        ("g4", "star", t("Trust", "Confianza"), t("Reviews that drive revenue", "Reseñas que generan ingresos"), t("Turn happy clients into visible proof.", "Convierte clientes felices en prueba visible.")),
+        ("g5", "phone", t("AI", "IA"), t("Voice agents for missed calls", "Agentes de voz para llamadas perdidas"), t("Answer after hours and book the appointment.", "Responde fuera de horario y agenda la cita.")),
+        ("g2", "content", t("Content", "Contenido"), t("Content that builds authority", "Contenido que construye autoridad"), t("Earn trust before the first call.", "Gana confianza antes de la primera llamada.")),
+        ("g4", "web", "Web", t("Websites that convert", "Sitios web que convierten"), t("Clear offer, fast pages, easy booking.", "Oferta clara, páginas rápidas y reserva fácil.")),
+        ("g1", "flow", t("Automation", "Automatización"), t("Follow-up on autopilot", "Seguimiento en piloto automático"), t("SMS and email sequences that feel personal.", "Secuencias de SMS y correo que se sienten personales.")),
+        ("g5", "mail", t("Retention", "Retención"), t("Bring clients back", "Haz que tus clientes vuelvan"), t("Reminders, reactivation and referrals.", "Recordatorios, reactivación y referidos.")),
+        ("g3", "chart", t("Data", "Datos"), t("Measure what moves revenue", "Mide lo que mueve ingresos"), t("Clear attribution instead of vanity metrics.", "Atribución clara en lugar de métricas de vanidad.")),
+    ]
+    topic_html = "".join(
+        f'<li class="card"><div class="top"><span class="tag">{tag}</span><div class="art {g}">{svg(ic)}</div></div><div class="txt"><b>{h}</b><span>{p}</span></div></li>'
+        for g, ic, tag, h, p in topics)
+
+    # ---------- work ----------
+    cases = [
+        ("villazzo-1.jpg", "Villazzo", t("Luxury villa rentals in Miami with beautiful properties and an inconsistent digital presence. We brought brand consistency to every channel and built targeted campaigns.", "Alquiler de villas de lujo en Miami: propiedades hermosas y una presencia digital inconsistente. Unificamos la marca en todos los canales y creamos campañas segmentadas."), [t("Web design", "Diseño web"), t("Paid search", "Pauta en buscadores"), "Branding"]),
+        ("margarita-bravo.jpg", "Margarita Bravo", t("A luxury interior design studio whose online presence wasn't telling the story of its work. We rebuilt every digital touchpoint to match it.", "Un estudio de diseño de interiores de lujo cuya presencia en línea no contaba la historia de su trabajo. Reconstruimos cada punto de contacto digital."), [t("Web design", "Diseño web"), t("Social media", "Redes sociales"), t("Brand strategy", "Estrategia de marca")]),
+        ("living-inspire-1.jpg", "Living &amp; Inspire", t("A boutique lifestyle publication with a loyal audience and no growth engine. We designed a content strategy and a brand identity that captured its editorial voice.", "Una publicación de estilo de vida con audiencia fiel y sin motor de crecimiento. Diseñamos una estrategia de contenido y una identidad que reflejan su voz editorial."), [t("Web design", "Diseño web"), "Branding", t("Content", "Contenido")]),
+    ]
+    case_html = "".join(
+        f'<article class="case"><div class="pic"><img src="{a}{img}" alt="{name}" loading="lazy"></div><div class="body"><h3>{name}</h3><p>{txt}</p><div class="chips">{"".join(f"<i>{c}</i>" for c in chips)}</div><a class="btn btn-o dark" href="{SITE}/our-work">{t("See the work", "Ver el trabajo")} <i>→</i></a></div></article>'
+        for img, name, txt, chips in cases)
+
+    # ---------- why ----------
+    why = [
+        (t("Master practical marketing &amp; AI", "Domina el marketing y la IA en la práctica"), t("Tactics and frameworks you can apply this week. We test new tools constantly, keep what performs and ignore the hype.", "Tácticas y marcos que puedes aplicar esta semana. Probamos herramientas nuevas todo el tiempo, nos quedamos con lo que funciona e ignoramos la moda."), "#topics", t("Explore topics", "Explorar temas")),
+        (t("See exactly what is moving revenue", "Mira exactamente qué mueve tus ingresos"), t("Priorities, execution and core metrics in one dashboard, without waiting for static monthly reports.", "Prioridades, ejecución y métricas clave en un solo tablero, sin esperar informes mensuales estáticos."), "#system", t("See the system", "Ver el sistema")),
+        (t("One team. Everything connected.", "Un equipo. Todo conectado."), t("Search, website, ads, automations and follow-up working as one system, so you stop coordinating and start closing.", "Búsqueda, sitio web, pauta, automatizaciones y seguimiento como un solo sistema, para que dejes de coordinar y empieces a cerrar."), "#work", t("See our work", "Ver trabajos")),
+    ]
+    lessons = [t("Where your leads leak", "Dónde se fugan tus prospectos"), t("Anatomy of a clear offer", "Anatomía de una oferta clara"), t("Follow-up in minutes", "Seguimiento en minutos"), t("Reviews on autopilot", "Reseñas en automático")]
+    dash = f"{a}full-service-marketing-agency-dashboard.webp"
+    visuals = [
+        f'''<div class="visual v1 rv"><div class="nodes"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M30 22 C70 18 80 30 70 47 S30 62 42 80" vector-effect="non-scaling-stroke"/></svg><b>{t("Found","Visible")}</b><b>{t("Trust","Confía")}</b><b>{t("Book","Reserva")}</b></div>
+<div><img src="{a}santi-sosa.webp" alt="Santi Sosa" loading="lazy"></div><div><img src="{a}margarita-bravo.jpg" alt="" loading="lazy"></div>
+<div class="list"><h4>{t("Growth basics","Bases de crecimiento")}</h4>{"".join(f'<div style="--i:{i}">{x}</div>' for i, x in enumerate(lessons))}</div></div>''',
+        f'<div class="visual v2 rv"><div class="device"><img src="{dash}" alt="{t("Business dashboard with visibility into shipped work and performance", "Tablero del negocio con el trabajo entregado y el desempeño")}" loading="lazy"></div></div>',
+        f'''<div class="visual v3 rv"><div class="orbit o1"><span style="--x:50%;--y:0%">SEO</span><span style="--x:93%;--y:75%">{t("AI","IA")}</span><span style="--x:7%;--y:75%">Web</span></div>
+<div class="orbit o2"><span style="--x:15%;--y:15%">{t("Ads","Pauta")}</span><span style="--x:85%;--y:15%">{t("Reviews","Reseñas")}</span><span style="--x:98%;--y:62%">{t("Calls","Llamadas")}</span><span style="--x:50%;--y:100%">{t("Booking","Reservas")}</span><span style="--x:2%;--y:62%">Email</span></div><div class="hub"><img src="{a}adm-logo.png" alt=""></div></div>''',
+    ]
+    why_html = ""
+    for i, (h, p, href, cta) in enumerate(why):
+        steps = "".join(f'<a href="#why{j + 1}" class="{"on" if j == i else ""}">{j + 1}</a>' for j in range(3))
+        why_html += f'<div class="feature wrap" id="why{i + 1}"><div class="copy rv"><div class="steps">{steps}</div><div class="eyebrow">{t("Why All Digital Media", "Por qué All Digital Media")}</div><h3>{h}</h3><p>{p}</p><a class="btn btn-o dark" href="{href}">{cta} <i>→</i></a></div>{visuals[i]}</div>'
+
+    # ---------- blog ----------
+    posts = [
+        ("experience-gap-why-great-businesses-lose", t("Strategy", "Estrategia"), t("You're better than your competition. So why are they winning?", "Eres mejor que tu competencia. ¿Por qué te están ganando?"), t("Quality isn't enough: what counts is the marketing experience around your business, and what you can do about it.", "La calidad no basta: cuenta la experiencia de marketing que rodea tu negocio, y lo que puedes hacer al respecto.")),
+        ("what-is-experience-marketing", t("Strategy", "Estrategia"), t("What is experience marketing?", "¿Qué es el marketing experiencial?"), t("Rebuild the whole customer journey, from the first Google search to the five-star review.", "Reconstruye todo el recorrido del cliente, desde la primera búsqueda en Google hasta la reseña de cinco estrellas.")),
+        ("ai-voice-agents-service-businesses", t("AI solutions", "Soluciones de IA"), t("AI voice agents: answer every call without hiring anyone", "Agentes de voz con IA: contesta cada llamada sin contratar"), t("Missed calls are expensive. Here is how voice agents answer 24/7 and book appointments.", "Las llamadas perdidas cuestan caro. Así responden 24/7 y agendan citas los agentes de voz.")),
+        ("google-reviews-trust-factor", "Marketing", t("The trust factor: how Google reviews drive revenue", "El factor confianza: cómo las reseñas de Google generan ingresos"), t("How smart businesses turn happy customers into five-star reviews.", "Cómo los negocios inteligentes convierten clientes felices en reseñas de cinco estrellas.")),
+    ]
+    read = t("Read article →", "Leer artículo (en inglés) →")
+    post_html = "".join(f'<a class="post rv" href="{SITE}/blog/{slug}"><small>{cat}</small><b>{h}</b><p>{p}</p><span>{read}</span></a>' for slug, cat, h, p in posts)
+
+    old = [t("3 to 5 vendors that don't talk", "De 3 a 5 proveedores que no se hablan"), t("A different invoice from each", "Una factura distinta de cada uno"), t("No shared strategy", "Sin estrategia compartida"), t("Static monthly reports", "Informes mensuales estáticos"), t("AI tools you have to run alone", "Herramientas de IA que operas por tu cuenta"), t("Leads that slip through", "Prospectos que se escapan")]
+    new = [t("One accountable team", "Un solo equipo responsable"), t("One connected system", "Un sistema conectado"), t("Weekly improvements", "Mejoras semanales"), t("Live visibility of the work", "Visibilidad del trabajo en vivo"), t("Expert-led, AI-amplified", "Dirigido por expertos, potenciado por IA"), t("Follow-up from inquiry to booking", "Seguimiento desde la consulta hasta la reserva")]
+
+    faqs = [
+        (t("What is All Digital Media?", "¿Qué es All Digital Media?"), t("One team that builds and manages the growth system behind your business, from visibility to booking.", "Un equipo que construye y gestiona el sistema de crecimiento de tu negocio, desde la visibilidad hasta la reserva.")),
+        (t("Who is it for?", "¿Para quién es?"), t("Service businesses that rely on leads, consultations, bookings or appointments, where one new client is worth real money.", "Negocios de servicios que dependen de prospectos, consultas, reservas o citas, donde un cliente nuevo vale mucho.")),
+        (t("What does the free audit include?", "¿Qué incluye la auditoría gratuita?"), t("A review of your Google presence, a mystery call, a website experience audit, your reviews, the biggest leaks ranked and a fix roadmap. Delivered in 48 hours.", "Revisión de tu presencia en Google, una llamada incógnita, auditoría de tu sitio web, tus reseñas, las principales fugas ordenadas y una ruta de corrección. Se entrega en 48 horas.")),
+        (t("Do I need to buy new AI tools?", "¿Tengo que comprar herramientas de IA?"), t("No. We use AI where it improves speed, qualification, follow-up and consistency. You don't get another tool to manage.", "No. Usamos IA donde mejora la velocidad, la calificación, el seguimiento y la consistencia. No recibes otra herramienta que administrar.")),
+        (t("How do we start?", "¿Cómo empezamos?"), t("A 15-minute discovery, then the 48-hour audit. If you move forward, we build and operate the system with you.", "Una sesión de descubrimiento de 15 minutos y luego la auditoría de 48 horas. Si decides avanzar, construimos y operamos el sistema contigo.")),
+        (t("Do I have to sign a contract to get the audit?", "¿Debo firmar un contrato para recibir la auditoría?"), t("No. No credit card, no contract and no forced sales call. The audit is yours to keep.", "No. Sin tarjeta, sin contrato y sin llamada de ventas obligatoria. La auditoría es tuya.")),
+    ]
+    faq_html = "".join(f"<details{' open' if i == 0 else ''}><summary>{q}</summary><p>{r}</p></details>" for i, (q, r) in enumerate(faqs))
+
+    title = t("All Digital Media | Learn how to grow your business with marketing &amp; AI", "All Digital Media | Aprende a hacer crecer tu negocio con marketing e IA")
+    desc = t("Marketing strategies, AI and one connected system to turn visibility into booked clients.", "Estrategias de marketing, IA y un sistema conectado para convertir visibilidad en clientes que reservan.")
+    nav = [("#system", t("How it works", "Cómo funciona")), ("#topics", t("What you'll learn", "Qué aprenderás")), ("#work", t("Our work", "Trabajos")), ("#insights", "Blog"), (SITE + "/contact", t("Contact", "Contacto"))]
+    nav_html = "".join(f'<a href="{h}">{x}</a>' for h, x in nav)
+    free = t("Free audit", "Auditoría gratis")
+    login = t("Log in", "Ingresar")
+
+    return f'''<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#060b16">
+<link rel="alternate" hreflang="en" href="{SITE}/">
+<link rel="alternate" hreflang="es" href="{SITE}/es/">
+<link rel="icon" href="{a}favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{a}styles.css">
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<div class="promo">{t("Free 48-hour audit of your customer journey", "Auditoría gratuita del recorrido de tu cliente en 48 horas")}<a href="{audit}">{t("Request it →", "Pídela →")}</a><button type="button" aria-label="{t("Close", "Cerrar")}">×</button></div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="{base or "./"}" aria-label="All Digital Media"><img src="{a}adm-logo.png" alt="All Digital Media" width="97" height="48"></a>
+    <nav class="main" aria-label="{t("Main", "Principal")}">{nav_html}<button type="button" class="login">{login}</button></nav>
+    <div class="tools">
+      <div class="lang"><a href="{other_en}" hreflang="en"{"" if es else ' aria-current="page"'}>EN</a><a href="{other_es}" hreflang="es"{' aria-current="page"' if es else ""}>ES</a></div>
+      <a class="btn btn-a" href="{audit}">{free} <i>→</i></a>
+      <button type="button" class="burger" aria-label="{t("Menu", "Menú")}" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1>{h1}</h1>
+      <div class="fade">
+        <p>{t("Marketing strategies, AI and one connected system to turn visibility into booked clients. Built for business owners who want to grow smarter, not louder.", "Estrategias de marketing, IA y un sistema conectado para convertir visibilidad en clientes que reservan. Para dueños de negocio que quieren crecer con inteligencia, no con ruido.")}</p>
+        <ul class="pills"><li>{t("Marketing strategy", "Estrategia de marketing")}</li><li>{t("Applied AI", "IA aplicada")}</li><li>{t("Real cases", "Casos reales")}</li></ul>
+        <div class="cta-col"><a class="btn btn-a" href="{audit}">{t("Get your free audit", "Pide tu auditoría gratis")} <i>→</i></a><a class="btn btn-o" href="#system">{t("See how it works", "Mira cómo funciona")}</a></div>
+      </div>
+    </div>
+    <div class="flow fade" tabindex="0" aria-roledescription="carousel" aria-label="{t("Highlights", "Destacados")}">{slide_html}</div>
+  </div>
+</section>
+
+<section class="band" aria-label="{t("Tools we work with", "Herramientas con las que trabajamos")}">
+  <div class="wrap band-box rv">
+    <div class="eyebrow">{t("Tools we work with", "Herramientas con las que trabajamos")}</div>
+    <div class="marquee"><ul>{tool_list}</ul><ul aria-hidden="true">{tool_list}</ul></div>
+    <q>{t("Not another freelancer stack. Not another black-box agency.", "No más freelancers sueltos. No más agencias caja negra.")}</q>
+  </div>
+</section>
+
+<section class="demo" id="system">
+  <div class="wrap center rv"><div class="eyebrow">{t("The system", "El sistema")}</div><h2>{t("Learn the path from attention to revenue", "El camino de la atención al ingreso")}</h2></div>
+  <div class="wrap"><div class="player rv"><div class="screen">{stage_html}</div><div class="controls"><button type="button" class="play" aria-label="{t("Play or pause", "Reproducir o pausar")}">❚❚</button><div class="tracks">{track_html}</div></div></div></div>
+  <p class="center" style="margin-top:34px"><a class="btn btn-o" href="{audit}">{t("Find your leaks", "Encuentra tus fugas")} <i>→</i></a></p>
+</section>
+
+<section class="topics" id="topics">
+  <div class="wrap center rv"><div class="eyebrow">{t("Topics", "Temas")}</div><h2>{t("What you'll learn", "Qué vas a aprender")}</h2></div>
+  <div class="rail rv"><ul>{topic_html}</ul></div>
+</section>
+
+<section class="work light" id="work">
+  <div class="wrap center rv"><div class="eyebrow">{t("Our work", "Nuestro trabajo")}</div><h2>{t("Real businesses, real projects", "Negocios reales, proyectos reales")}</h2></div>
+  <div class="work-track">{case_html}</div>
+  <div class="arrows"><button type="button" data-prev aria-label="{t("Previous", "Anterior")}">←</button><button type="button" data-next aria-label="{t("Next", "Siguiente")}">→</button></div>
+</section>
+
+<section class="why light" aria-label="{t("Why All Digital Media", "Por qué All Digital Media")}">{why_html}</section>
+
+<section class="blog light" id="insights">
+  <div class="wrap"><div class="center rv"><div class="eyebrow">{t("Insights &amp; strategy", "Ideas y estrategia")}</div><h2>{t("Start learning today", "Empieza a aprender hoy")}</h2></div><div class="masonry">{post_html}</div>
+  <p class="center" style="margin-top:20px"><a class="btn btn-o dark" href="{SITE}/blog">{t("All articles", "Todos los artículos")} <i>→</i></a></p></div>
+</section>
+
+<section class="cutover" id="audit">
+  <div class="wrap audit rv">
+    <div><div class="eyebrow">{t("Free 48-hour audit", "Auditoría gratis en 48 horas")}</div><h2>{t("See your business through your customer's eyes", "Mira tu negocio con los ojos de tu cliente")}</h2><p>{t("We search for you, call you, visit your site and read your reviews, just like a real customer. No credit card, no contract.", "Te buscamos, te llamamos, visitamos tu sitio y leemos tus reseñas, como un cliente real. Sin tarjeta y sin contrato.")}</p></div>
+    <form class="lead" name="audit-request" method="POST" data-netlify="true" netlify-honeypot="bot-field"
+      data-sending="{t("Sending…", "Enviando…")}" data-ok="{t("Received. We will send your audit within 48 hours.", "Recibido. Te enviaremos tu auditoría en 48 horas.")}" data-fail="{t("This form is not connected yet. Please use the Contact page.", "Este formulario aún no está conectado. Usa la página de contacto.")}">
+      <input type="hidden" name="form-name" value="audit-request"><input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>{t("Your name", "Tu nombre")}<input name="name" required autocomplete="name"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>{t("Website", "Sitio web")}<input name="website" autocomplete="url"></label>
+      <button class="btn btn-a" type="submit">{t("Get my free audit", "Quiero mi auditoría")} <i>→</i></button>
+      <div class="status" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="compare">
+  <div class="wrap"><h2 class="center rv">{t("Scattered marketing wasn't built for the AI era", "El marketing disperso no sirve en la era de la IA")}</h2>
+    <div class="vs">
+      <div class="old rv"><h3>{t("The vendor stack", "Proveedores sueltos")}</h3><ul>{"".join(f"<li>{x}</li>" for x in old)}</ul></div>
+      <div class="new rv"><h3>All Digital Media</h3><ul>{"".join(f"<li>{x}</li>" for x in new)}</ul><a class="btn btn-a" href="{audit}">{free} <i>→</i></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap founder">
+  <img class="rv" src="{a}santi-sosa.webp" alt="Santi Sosa, {t("founder of All Digital Media", "fundador de All Digital Media")}" loading="lazy">
+  <div class="rv"><div class="eyebrow">{t("Our mission", "Nuestra misión")}</div>
+    <blockquote>“{t("Not another freelancer stack. Not another black-box agency. One team that runs the whole system behind your growth.", "Ni más freelancers sueltos ni otra agencia caja negra. Un equipo que opera todo el sistema detrás de tu crecimiento.")}”</blockquote>
+    <p><a href="https://www.linkedin.com/in/santiagososa/" target="_blank" rel="noopener">Santi Sosa</a> · {t("Founder, All Digital Media", "Fundador, All Digital Media")}</p>
+  </div>
+</section>
+
+<section class="faq light">
+  <div class="wrap"><h2 class="rv">{t("Frequently asked questions", "Preguntas frecuentes")}</h2><div class="rv">{faq_html}</div></div>
+</section>
+
+<section class="cutover">
+  <div class="wrap audit rv"><div><h2>{t("Book a 15-minute discovery call", "Agenda una llamada de 15 minutos")}</h2></div>
+  <div><p style="margin:0 0 22px">{t("Show us your goals and bottlenecks. We will identify where growth is being held back.", "Cuéntanos tus metas y cuellos de botella. Identificaremos qué está frenando tu crecimiento.")}</p><a class="btn btn-a" href="{SITE}/contact">{t("Talk to us", "Hablemos")} <i>→</i></a></div></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><img src="{a}adm-logo.png" alt="All Digital Media" loading="lazy"></div>
+      <nav><h4>{t("Explore", "Explora")}</h4><a href="#system">{t("How it works", "Cómo funciona")}</a><a href="#topics">{t("What you'll learn", "Qué aprenderás")}</a><a href="{SITE}/ai-solutions">{t("AI solutions", "Soluciones de IA")}</a></nav>
+      <nav><h4>{t("Company", "Empresa")}</h4><a href="{SITE}/our-work">{t("Our work", "Trabajos")}</a><a href="{SITE}/blog">Blog</a><a href="{SITE}/contact">{t("Contact", "Contacto")}</a></nav>
+      <div><h4>{t("Still have questions?", "¿Tienes preguntas?")}</h4><p style="margin-bottom:18px">{t("We build and manage the growth system behind your business.", "Construimos y gestionamos el sistema de crecimiento de tu negocio.")}</p><a class="btn btn-a" href="{SITE}/contact">{t("Contact us", "Escríbenos")}</a></div>
+    </div>
+    <div class="legal"><span>© 2026 All Digital Media. {t("All rights reserved.", "Todos los derechos reservados.")}</span></div>
+  </div>
+</footer>
+
+<dialog id="login" aria-labelledby="login-t"><button type="button" class="x" data-close aria-label="{t("Close", "Cerrar")}">×</button><h3 id="login-t">{t("Client portal", "Portal de clientes")}</h3><p>{t("Online access is coming soon. If you are a client, contact your team.", "El acceso en línea estará disponible pronto. Si eres cliente, escribe a tu equipo.")}</p><a class="btn btn-a" href="{SITE}/contact">{t("Contact us", "Escríbenos")}</a></dialog>
+<dialog id="offer" aria-labelledby="offer-t"><button type="button" class="x" data-close aria-label="{t("Close", "Cerrar")}">×</button><div class="eyebrow">{t("Free", "Gratis")}</div><h3 id="offer-t">{t("Where are you losing clients?", "¿Dónde estás perdiendo clientes?")}</h3><p>{t("Get a free audit of your whole customer journey, delivered in 48 hours.", "Recibe en 48 horas una auditoría gratuita de todo el recorrido de tu cliente.")}</p><a class="btn btn-a" href="{audit}" data-close>{t("Get my audit", "Quiero mi auditoría")} <i>→</i></a></dialog>
+<script src="{a}main.js" defer></script>
+</body>
+</html>
+'''
+
+
+if __name__ == "__main__":
+    (ROOT / "index.html").write_text(page("en"), encoding="utf-8", newline="\n")
+    (ROOT / "es").mkdir(exist_ok=True)
+    (ROOT / "es" / "index.html").write_text(page("es"), encoding="utf-8", newline="\n")
+    print("OK")
