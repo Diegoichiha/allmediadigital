@@ -97,7 +97,13 @@ def page(lang):
         (t("Follow up & close", "Da seguimiento y cierra"), t("Automations and lead handling that stop opportunities from slipping away.", "Automatizaciones y manejo de prospectos para que no se escape ninguna oportunidad.")),
         (t("Retain & refer", "Retén y refiere"), t("Turn client wins into repeat business, reviews and referrals.", "Convierte cada cliente satisfecho en recompra, reseñas y referidos.")),
     ]
-    stage_html = "".join(f'<div class="stage"><span class="num">{i}</span><div><h3>{h}</h3><p>{p}</p></div></div>' for i, (h, p) in enumerate(stages, 1))
+    shot = "https://images.unsplash.com/photo-{}?w=900&h=900&fit=crop&q=75&auto=format"
+    stage_photos = ["1460925895917-afdab827c52f", "1629909613654-28e377c37b09", "1556742049-0cfed4f6a45d",
+                    "1553877522-43269d4ea984", "1517248135467-4c7edcad34c4"]
+    stage_html = "".join(
+        f'<div class="stage"><div class="info"><span class="num">{i}</span><h3>{h}</h3><p>{p}</p></div>'
+        f'<div class="photo"><img src="{shot.format(ph)}" alt="" loading="lazy" decoding="async"></div></div>'
+        for i, ((h, p), ph) in enumerate(zip(stages, stage_photos), 1))
     track_html = "".join(f'<button type="button" aria-label="{h}">{h}</button>' for h, _ in stages)
 
     # ---------- topics ----------

@@ -397,3 +397,22 @@ a.g-btn:hover{background:var(--accent-2)}
 .marquee li:hover span{opacity:1;transform:none;color:var(--cream)}
 .marquee:hover ul{animation-play-state:paused}
 @media(hover:none){.marquee li span{opacity:1;transform:none}}
+
+/* etapas con fotografía */
+.player{max-width:1040px}
+.stage{grid-template-columns:1fr 1fr;gap:0;padding:0;align-items:stretch;transform:none}
+.stage .info{align-self:center;padding:clamp(24px,4.5vw,60px)}
+.stage .num{display:block;font-size:clamp(64px,8vw,112px);margin-bottom:18px}
+.stage .photo{position:relative;overflow:hidden}
+.stage .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 4.8s ease-out}
+.stage.on .photo img{transform:scale(1)}
+.stage .photo{-webkit-mask:linear-gradient(90deg,transparent,#000 38%);mask:linear-gradient(90deg,transparent,#000 38%)}
+.tracks{align-items:start}
+@media(max-width:640px){
+  .screen{height:500px}
+  .stage{grid-template-columns:1fr;grid-template-rows:230px 1fr;align-content:stretch}
+  .stage .photo{order:-1}
+  .stage .photo{-webkit-mask:linear-gradient(0deg,transparent,#000 45%);mask:linear-gradient(0deg,transparent,#000 45%)}
+  .stage .info{align-self:start;padding:18px 22px}
+  .stage .num{font-size:44px;margin-bottom:8px}
+}
