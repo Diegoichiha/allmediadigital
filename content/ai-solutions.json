@@ -1,0 +1,27 @@
+{
+ "path": "ai-solutions",
+ "title": "AI Solutions | All Digital Media",
+ "desc": "Managed AI solutions for service businesses: lead capture, qualification, follow-up, and booking support built into one accountable growth system.",
+ "ld": [
+  "{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"Managed AI Solutions\",\"description\":\"Managed AI solutions for service businesses: lead capture, qualification, follow-up, and booking support built into one accountable growth system.\",\"provider\":{\"@type\":\"Organization\",\"name\":\"All Digital Media\",\"url\":\"https://alldigitalmedia.com\"},\"areaServed\":\"Worldwide\",\"url\":\"https://alldigitalmedia.com/ai-solutions/\"}",
+  "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://alldigitalmedia.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"AI Solutions\",\"item\":\"https://alldigitalmedia.com/ai-solutions/\"}]}"
+ ],
+ "sections": [
+  {
+   "cls": "hero dark-bg",
+   "html": "<div class=\"container hero-grid two-col\"> <div> <div class=\"eyebrow\">Managed AI solutions</div> <h1>AI is part of the system — not the headline.</h1> <p class=\"lead\">We use AI where it improves speed-to-lead, qualification, follow-up, and consistency. You do not buy another tool to manage. You get a business system that works faster and cleaner.</p> <div class=\"hero-actions\"> <a href=\"/free-audit/\" class=\"btn-primary-cta g-btn\">Get Your Free Audit</a> </div> </div> <div class=\"hero-panel\"> <h3>Common use cases</h3> <ul> <li>After-hours lead response</li> <li>Qualification and intake workflows</li> <li>Follow-up by SMS and email</li> <li>Booking reminders and reactivation</li> <li>Internal automations that reduce manual work</li> </ul> </div> </div>"
+  },
+  {
+   "cls": "section light-bg g-grid",
+   "html": "<div class=\"container section-head narrow center g-card\"> <div class=\"eyebrow\">Where AI helps most</div> <h2>When a lead comes in, minutes matter.</h2> <p>That is especially true for legal, dental / med spa, and high-ticket home services. AI helps us close the gap between inquiry and human follow-up without forcing your team to be online 24/7.</p> </div> <div class=\"container grid three g-card g-grid\"> <div class=\"card g-card\"><h3>Capture</h3><p>Collect the right information on forms, calls, chat, and landing pages so the lead enters the system correctly.</p></div> <div class=\"card g-card\"><h3>Qualify</h3><p>Filter urgency, service fit, geography, and next-best action so your team spends time on the right opportunities.</p></div> <div class=\"card g-card\"><h3>Follow up</h3><p>Keep leads warm with immediate replies, reminders, and sequences that move them toward a booked appointment.</p></div> </div>"
+  },
+  {
+   "cls": "section accent-bg",
+   "html": "<div class=\"container grid two\"> <div> <div class=\"eyebrow\">What we do not do</div> <h2>No AI theater.</h2> <p>We do not lead with flashy demos that do not connect to your actual workflow. If the automation does not improve booked clients, team speed, or reporting clarity, it is noise.</p> </div> <div class=\"card white-card\"> <ul class=\"clean-list\"> <li>Not an AI-first rebrand</li> <li>Not generic bots with generic answers</li> <li>Not a dashboard we expect you to run alone</li> <li>Not disconnected from the rest of your marketing system</li> </ul> </div> </div>"
+  },
+  {
+   "cls": "section dark-bg",
+   "html": "<div class=\"container section-head narrow center\"> <div class=\"eyebrow\">How it fits</div> <h2>Expert-led, AI-amplified.</h2> <p>Humans still own strategy, judgment, messaging, and priorities. AI handles the repetitive speed layer that most service businesses struggle to maintain consistently.</p> <div class=\"hero-actions center-actions g-actions\"> <a href=\"/experience-marketing/\" class=\"btn-secondary g-btn\">See the full system</a> <a href=\"/contact/\" class=\"btn-primary-cta g-btn\">Talk through your workflow</a> </div> </div>"
+  }
+ ]
+}

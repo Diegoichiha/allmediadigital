@@ -1,0 +1,38 @@
+{
+ "path": "es/markethink-ecommerce",
+ "title": "Markethink para ecommerce | De la solicitud al trabajo terminado | ADM Colombia",
+ "desc": "Convierte solicitudes de marketing en trabajo terminado con agentes de IA gestionados y revisados por expertos para operaciones de ecommerce.",
+ "ld": [
+  "\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"Service\",\n    \"name\": \"Markethink para ecommerce\",\n    \"description\": \"Línea de agentes de IA de All Digital Media gestionada por expertos para apoyar la dirección, producción y revisión de trabajo de marketing para ecommerce.\",\n    \"provider\": {\"@type\": \"Organization\", \"name\": \"All Digital Media Colombia\"},\n    \"areaServed\": \"Colombia\",\n    \"audience\": {\"@type\": \"BusinessAudience\", \"audienceType\": \"Operaciones de ecommerce\"},\n    \"url\": \"https://alldigitalmedia.com/es/markethink-ecommerce/\"\n  }\n  "
+ ],
+ "sections": [
+  {
+   "cls": "skip-link",
+   "html": "<a class=\"skip-link\" href=\"#contenido\">Saltar al contenido</a>"
+  },
+  {
+   "cls": "masthead",
+   "html": "<header class=\"masthead\"> <div class=\"shell masthead-inner\"> <span class=\"masthead-note\">Markethink · Ecommerce</span> <a class=\"wordmark\" href=\"#contenido\"> <span>all. digital</span><span>media</span> </a> <a class=\"header-cta g-btn\" href=\"#demo\">Quiero ver mi demo</a> </div> </header>"
+  },
+  {
+   "cls": "hero",
+   "html": "<div class=\"shell\"> <span class=\"eyebrow\">Agentes de IA gestionados</span> <h1 id=\"hero-title\">De la solicitud al trabajo terminado.</h1> <p class=\"hero-copy\">Markethink es la línea de agentes de IA de All Digital Media, gestionada por expertos cada día, para que tu operación de ecommerce avance sin depender de más horas ni de más manos.</p> <div class=\"hero-actions\"> <a class=\"button g-btn\" href=\"#demo\">Quiero ver mi demo</a> <p class=\"trust-line\">La IA mueve el trabajo. Las personas revisan cada entrega antes de publicar.</p> </div> <figure class=\"hero-frame\"> <img src=\"https://dashboard.markethink.ai/generated/landing/admcolombia/markethink-ecommerce-demo/hero.png\" alt=\"Operación de ecommerce con una persona preparando pedidos en un espacio de trabajo cálido\"> </figure> </div>"
+  },
+  {
+   "cls": "process",
+   "html": "<div class=\"shell\"> <div class=\"process-head\"> <span class=\"eyebrow\">Cómo avanza una solicitud</span> <h2 id=\"proceso-title\">El cuello de botella no es la idea. Es llevarla hasta el final.</h2> <p class=\"process-lead\">Markethink ordena el trabajo en tres momentos visibles: entender qué debe lograr, producir dentro del alcance acordado y revisar antes de decidir qué se publica.</p> </div> <div class=\"process-grid g-grid\"> <article class=\"step g-card\"> <span class=\"step-number\">Paso 1</span> <h3>Dirección</h3> <p>Expertos en marketing convierten tu solicitud en un resumen claro y definen lo que el trabajo debe lograr.</p> </article> <article class=\"step g-card\"> <span class=\"step-number\">Paso 2</span> <h3>Producción</h3> <p>La IA apoya la producción en los canales incluidos en tu alcance.</p> </article> <article class=\"step g-card\"> <span class=\"step-number\">Paso 3</span> <h3>Revisión experta</h3> <p>El equipo revisa el mensaje, la calidad y el siguiente paso antes de que decidas qué se publica.</p> </article> </div> </div>"
+  },
+  {
+   "cls": "editorial",
+   "html": "<div class=\"shell\"> <div class=\"editorial-kicker\"> <span class=\"eyebrow\">Una operación conectada</span> <h2>El trabajo avanza con dirección, contexto y criterio.</h2> </div> <div class=\"photo-grid\"> <figure class=\"photo-card\"> <img src=\"https://dashboard.markethink.ai/generated/landing/admcolombia/markethink-ecommerce-demo/direccion.png\" alt=\"Mesa editorial donde una solicitud de ecommerce se organiza antes de producir\"> <figcaption> <span class=\"caption-title\">Dirección antes de producción</span> <span class=\"caption-copy\">Objetivo, audiencia y entrega quedan alineados antes de empezar.</span> </figcaption> </figure> <figure class=\"photo-card\"> <img src=\"https://dashboard.markethink.ai/generated/landing/admcolombia/markethink-ecommerce-demo/produccion.png\" alt=\"Equipo produciendo fotografía y contenido para una operación de ecommerce\"> <figcaption> <span class=\"caption-title\">El trabajo se publica</span> <span class=\"caption-copy\">Páginas, campañas, contenido, correo, publicidad y seguimiento avanzan con un solo ritmo de trabajo.</span> </figcaption> </figure> </div> <div class=\"case-band\"> <img src=\"https://dashboard.markethink.ai/generated/landing/admcolombia/markethink-ecommerce-demo/revision.png\" alt=\"Especialista revisando entregas de marketing antes de una decisión de publicación\"> <div class=\"case-copy\"> <span class=\"eyebrow\">Una operación, no una demostración</span> <h2 id=\"operacion-title\">Esta operación ya está corriendo en negocios reales.</h2> <p class=\"statement\">Markethink no es un demo aislado: es la misma plataforma que hoy coordina sitios web, redes y campañas de correo para clientes de All Digital Media.</p> <p>El valor está en mantener una secuencia de trabajo: cada solicitud entra con una intención, avanza dentro de un alcance y llega a una revisión humana antes de cualquier decisión de publicación.</p> </div> </div> </div>"
+  },
+  {
+   "cls": "review",
+   "html": "<div class=\"shell review-grid\"> <div class=\"review-copy\"> <span class=\"eyebrow\">Control antes de publicar</span> <h2 id=\"revision-title\">La velocidad sirve cuando el criterio sigue presente.</h2> <p>Markethink no elimina la responsabilidad de marketing. Organiza la producción para que el equipo pueda revisar el mensaje, la calidad y el siguiente paso con una entrega concreta delante.</p> <p class=\"review-quote\">La IA mueve el trabajo. Las personas revisan cada entrega antes de publicar.</p> </div> </div>"
+  },
+  {
+   "cls": "demo",
+   "html": "<div class=\"shell\"> <div class=\"demo-intro\"> <span class=\"eyebrow\">Demo aplicada a tu operación</span> <h2 id=\"demo-title\">Agenda tu demo con tu propio caso de ecommerce</h2> <p>Cuéntanos dónde opera tu tienda. La conversación parte de una solicitud real para mostrar cómo pasaría por dirección, producción y revisión experta.</p> </div>  </div>"
+  }
+ ]
+}

@@ -24,12 +24,13 @@
   // reveal on scroll
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .12 });
+  }), { threshold: 0, rootMargin: '0px 0px -8% 0px' });
   $$('.rv').forEach(el => io.observe(el));
 
   // run a loop only while its section is on screen
   const whileVisible = (el, cb) => new IntersectionObserver(es => cb(es[0].isIntersecting)).observe(el);
 
+  if ($('.flow')) {
   // hero coverflow
   const flow = $('.flow');
   const slides = $$('.slide', flow);
@@ -71,7 +72,9 @@
   addEventListener('resize', paint);
   paint();
   whileVisible(flow, v => { seen = v; play(); });
+  }
 
+  if ($('.player')) {
   // system demo player
   const stages = $$('.stage'), tracks = $$('.tracks button'), btn = $('.play');
   let st = 0, p = 0, paused = calm, onView = false, last = 0;
@@ -95,7 +98,9 @@
   };
   show(0); label(); requestAnimationFrame(tick);
   whileVisible($('.player'), v => { onView = v; });
+  }
 
+  if ($('.rail')) {
   // topics rail: slow endless drift, draggable
   const rail = $('.rail'), list = $('ul', rail);
   const originals = [...list.children];
@@ -124,7 +129,9 @@
   ['pointerup', 'pointercancel'].forEach(ev => addEventListener(ev, () => { held = false; rail.classList.remove('drag'); pos = rail.scrollLeft; }));
   requestAnimationFrame(drift);
   whileVisible(rail, v => { railSeen = v; });
+  }
 
+  if ($('.work-track')) {
   // work carousel
   const track = $('.work-track'), cases = $$('.case', track);
   let active = 0;
@@ -142,6 +149,7 @@
   $('[data-prev]').addEventListener('click', () => to(active - 1));
   $('[data-next]').addEventListener('click', () => to(active + 1));
   mark();
+  }
 
   // login notice and one-time audit popup
   const login = $('#login'), offer = $('#offer');
@@ -162,11 +170,11 @@
     } catch (e) { /* storage blocked: show once per page view */ }
     offer.showModal();
   };
-  addEventListener('scroll', maybeOffer, { passive: true });
+  if (offer) addEventListener('scroll', maybeOffer, { passive: true });
 
   // lead form (Netlify Forms when hosted there)
-  const form = $('form.lead'), status = $('.status', form);
-  form.addEventListener('submit', async e => {
+  const form = $('form.lead'), status = form && $('.status', form);
+  form?.addEventListener('submit', async e => {
     e.preventDefault();
     status.textContent = form.dataset.sending;
     try {

@@ -1,0 +1,32 @@
+{
+ "path": "industries/medical",
+ "title": "Dental & Med Spa Growth Systems | All Digital Media",
+ "desc": "ADM helps dental practices and med spas build a connected growth system across visibility, trust, conversion, and follow-up.",
+ "ld": [],
+ "sections": [
+  {
+   "cls": "hero dark-bg",
+   "html": "<div class=\"container narrow center\"> <div class=\"icon\">🦷</div> <div class=\"eyebrow\">Industry focus</div> <h1>Managed growth for practices where trust and follow-up shape patient value.</h1> <p class=\"lead\">For dental practices and med spas selling elective or recurring care where reviews, booking flow, and speed-to-lead directly affect revenue.</p> <a href=\"/free-audit/\" class=\"btn-primary-cta g-btn\">Request Your Practice Growth Audit</a> </div>"
+  },
+  {
+   "cls": "section light-bg g-grid",
+   "html": "<div class=\"container section-head narrow center g-card\"> <div class=\"eyebrow\">Common problems</div> <h2>Where growth usually breaks</h2> </div> <div class=\"container pain-grid g-card g-grid\"> <div class=\"pain-item g-card\"><span>✗</span><p>Expensive leads that do not turn into booked appointments</p></div><div class=\"pain-item g-card\"><span>✗</span><p>Slow follow-up after form submissions and missed calls</p></div><div class=\"pain-item g-card\"><span>✗</span><p>Weak reviews or outdated websites that reduce trust</p></div><div class=\"pain-item g-card\"><span>✗</span><p>No clear system for reactivation, reminders, and retention</p></div> </div>"
+  },
+  {
+   "cls": "section accent-bg g-grid",
+   "html": "<div class=\"container section-head narrow center g-card\"> <div class=\"eyebrow\">What we build</div> <h2>How ADM fixes the system</h2> </div> <div class=\"container solutions-grid g-card g-grid\"> <div class=\"solution-card g-card\"><h3>Trust and conversion cleanup</h3><p>Stronger pages, proof, and booking paths that help the right patients commit faster.</p></div><div class=\"solution-card g-card\"><h3>Follow-up infrastructure</h3><p>Automated reminders, lead response, and nurture sequences that keep demand from cooling off.</p></div><div class=\"solution-card g-card\"><h3>Retention and review engine</h3><p>Systems that support repeat visits, stronger ratings, and more patient referrals over time.</p></div> </div>"
+  },
+  {
+   "cls": "section light-bg",
+   "html": "<div class=\"container stats-grid g-grid\"> <div class=\"stat g-card\"><h3>Minutes</h3><p>How fast new leads should hear back</p></div><div class=\"stat g-card\"><h3>4.8★</h3><p>The kind of trust signal prospects expect</p></div> </div>"
+  },
+  {
+   "cls": "section light-bg prose-wrap",
+   "html": "<div class=\"container prose\"><h2 id=\"why-this-vertical-fits\">Why this vertical fits</h2>\n<p>Dental and med spa businesses depend on trust, speed, and a frictionless booking process. If a patient is interested now and your system feels slow or uncertain, that demand leaks fast.</p>\n<h2 id=\"what-usually-matters-most\">What usually matters most</h2>\n<p>The strongest improvements usually come from better trust signals, faster lead response, cleaner appointment flow, and stronger retention systems after the first visit.</p>\n<h2 id=\"where-we-usually-find-leaks\">Where we usually find leaks</h2>\n<p>We often see outdated websites, inconsistent review generation, no after-hours follow-up, and no structured reactivation for past patients or warm leads.</p></div>"
+  },
+  {
+   "cls": "section quote-section",
+   "html": "<div class=\"container narrow center\"> <blockquote>“We stopped treating marketing like traffic and started treating it like patient flow.”</blockquote> — Practice owner, Dental / med spa example </div>"
+  }
+ ]
+}

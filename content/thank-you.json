@@ -1,0 +1,12 @@
+{
+ "path": "thank-you",
+ "title": "Thank You | All Digital Media",
+ "desc": "We received your request. Our team will be in touch soon.",
+ "ld": [],
+ "sections": [
+  {
+   "cls": "ty-page",
+   "html": "<div class=\"container\"> <div class=\"ty-grid\">  <div class=\"ty-main\"> <h1>Thank You!<br><span>We're On It.</span></h1> <p>Your request has been received. Our team is already reviewing your information and will reach out within 48 hours with your personalized Experience Audit.</p> <div class=\"ty-checklist g-grid\"> <div class=\"ty-checklist-title\">What Happens Next</div> <div class=\"ty-check g-card\"> <div class=\"ty-check-icon\">✓</div>\nWe review your website, search presence, and customer journey\n</div> <div class=\"ty-check g-card\"> <div class=\"ty-check-icon\">✓</div>\nWe record a personalized walkthrough of what we find\n</div> <div class=\"ty-check g-card\"> <div class=\"ty-check-icon\">✓</div>\nWe send you the full audit — no strings attached\n</div> </div> <p>\nIn the meantime, check out our latest insights →\n</p> </div>  <div class=\"ty-sidebar\"> <div class=\"ty-founder\"> <img src=\"/images/santi-sosa-founder.webp\" alt=\"Santi Sosa\" class=\"ty-founder-photo\"> <div class=\"ty-founder-info\"> <div class=\"ty-founder-name\"> <a href=\"https://www.linkedin.com/in/santiagososa/\" target=\"_blank\" rel=\"noopener\">\nSanti Sosa\n </a> </div> <div class=\"ty-founder-role\">Founder, All Digital Media</div> </div> </div> <a href=\"/blog/experience-gap-why-great-businesses-lose/\" class=\"ty-blog-card\"> <img src=\"/images/outperform-your-competitors.webp\" alt=\"You&#x27;re Better Than Your Competition. So Why Are They Winning?\" class=\"ty-blog-img\"> <div class=\"ty-blog-body\"> <div class=\"ty-blog-label\">Latest Article</div> <div class=\"ty-blog-title\">You're Better Than Your Competition. So Why Are They Winning?</div> <div class=\"ty-blog-desc\">Great service businesses are losing clients to worse competitors every day. It's not about quality — it's about the marketing experience around your business. Here's what changed, and what you can do about it.</div> <span class=\"ty-blog-read\">Read More →</span> </div> </a> </div> </div> </div>"
+  }
+ ]
+}

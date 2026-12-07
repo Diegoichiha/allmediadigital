@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Genera index.html (inglés) y es/index.html (español).  Uso: python build.py"""
+"""Genera el sitio: portadas (EN/ES) y páginas internas desde content/*.json.  Uso: python build.py"""
+import html
+import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -26,9 +29,9 @@ def svg(k):
 def page(lang):
     es = lang == "es"
     t = lambda en, sp: sp if es else en
-    base = "../" if es else ""
-    a = base + "assets/"
-    other_en, other_es = ("../", "./") if es else ("./", "es/")
+    base = "/es/" if es else "/"
+    a = "/assets/"
+    other_en, other_es = "/", "/es/"
     audit = "#audit"
 
     # ---------- hero ----------
@@ -165,7 +168,7 @@ def page(lang):
 <div class="promo">{t("Free 48-hour audit of your customer journey", "Auditoría gratuita del recorrido de tu cliente en 48 horas")}<a href="{audit}">{t("Request it →", "Pídela →")}</a><button type="button" aria-label="{t("Close", "Cerrar")}">×</button></div>
 <header>
   <div class="wrap bar">
-    <a class="logo" href="{base or "./"}" aria-label="All Digital Media"><img src="{a}adm-logo.png" alt="All Digital Media" width="97" height="48"></a>
+    <a class="logo" href="{base}" aria-label="All Digital Media"><img src="{a}adm-logo.png" alt="All Digital Media" width="97" height="48"></a>
     <nav class="main" aria-label="{t("Main", "Principal")}">{nav_html}<button type="button" class="login">{login}</button></nav>
     <div class="tools">
       <div class="lang"><a href="{other_en}" hreflang="en"{"" if es else ' aria-current="page"'}>EN</a><a href="{other_es}" hreflang="es"{' aria-current="page"' if es else ""}>ES</a></div>
@@ -225,9 +228,9 @@ def page(lang):
 <section class="cutover" id="audit">
   <div class="wrap audit rv">
     <div><div class="eyebrow">{t("Free 48-hour audit", "Auditoría gratis en 48 horas")}</div><h2>{t("See your business through your customer's eyes", "Mira tu negocio con los ojos de tu cliente")}</h2><p>{t("We search for you, call you, visit your site and read your reviews, just like a real customer. No credit card, no contract.", "Te buscamos, te llamamos, visitamos tu sitio y leemos tus reseñas, como un cliente real. Sin tarjeta y sin contrato.")}</p></div>
-    <form class="lead" name="audit-request" method="POST" data-netlify="true" netlify-honeypot="bot-field"
+    <form class="lead" name="{t("homepage-audit", "homepage-audit-es")}" action="/thank-you/" method="POST" data-netlify="true" netlify-honeypot="bot-field"
       data-sending="{t("Sending…", "Enviando…")}" data-ok="{t("Received. We will send your audit within 48 hours.", "Recibido. Te enviaremos tu auditoría en 48 horas.")}" data-fail="{t("This form is not connected yet. Please use the Contact page.", "Este formulario aún no está conectado. Usa la página de contacto.")}">
-      <input type="hidden" name="form-name" value="audit-request"><input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="form-name" value="{t("homepage-audit", "homepage-audit-es")}"><input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label>{t("Your name", "Tu nombre")}<input name="name" required autocomplete="name"></label>
       <label>Email<input type="email" name="email" required autocomplete="email"></label>
       <label>{t("Website", "Sitio web")}<input name="website" autocomplete="url"></label>
@@ -284,8 +287,88 @@ def page(lang):
 '''
 
 
+# ---------- páginas internas ----------
+PAIRS = {"free-audit": "es/auditoria-gratis", "contact": "es/contacto", "our-work": "es/nuestro-trabajo", "blog": "es/blog",
+         "ai-solutions": "es/soluciones-ia", "experience-marketing": "es/marketing-experiencial"}
+PAIRS.update({v: k for k, v in list(PAIRS.items())})
+DARK = re.compile(r"hero|cta|problem|dark|final|newsletter|testimonial|strip|ty-page|demo")
+
+
+def localize(doc):
+    """Convierte los enlaces al dominio en enlaces propios con barra final."""
+    return re.sub(r'(<a\b[^>]*?href=")%s(/[^"#?]*?)/?(["#?])' % re.escape(SITE), lambda m: m[1] + m[2].rstrip("/") + "/" + m[3], doc)
+
+
+def home(lang):
+    return localize(page(lang))
+
+
+def scope(classes):
+    return " ".join(c if c.startswith("g-") or c in ("hp", "rv") else "x-" + c for c in classes.split())
+
+
+def inner(d):
+    path = d["path"]
+    es = path == "es" or path.startswith("es/")
+    lang = "es" if es else "en"
+    doc = home(lang)
+    body, light = [], 0
+    for i, s in enumerate(d["sections"]):
+        cls = s["cls"]
+        first = i == 0 or (i == 1 and cls == "hero")
+        if cls in ("skip-link", "masthead", "header", "sticky-mobile-cta"):
+            continue
+        if "post-content" in cls:
+            tone = "light prose"
+        elif first or DARK.search(cls):
+            tone = "dark"
+        else:
+            light += 1
+            tone = "light" + (" alt" if light % 2 == 0 else "")
+        head = " page-hero-x" if not body else ""
+        content = re.sub(r'class="([^"]*)"', lambda m: f'class="{scope(m[1])}"', s["html"])
+        body.append(f'<section class="inner {tone}{head} {scope(cls)}"><div class="wrap rv">{content}</div></section>')
+    main = '<main class="inner-main">\n' + "\n".join(body) + "\n</main>"
+    doc = re.sub(r"<main>.*</main>", lambda m: main, doc, flags=re.S)
+    doc = re.sub(r'<div class="promo">.*?</div>\n', "", doc)
+    doc = re.sub(r'<dialog id="offer".*?</dialog>\n', "", doc)
+    doc = doc.replace('href="#audit"', f'href="{"/es/auditoria-gratis/" if es else "/free-audit/"}"')
+    for anchor in ("system", "topics", "work", "insights"):
+        doc = doc.replace(f'href="#{anchor}"', f'href="{"/es/" if es else "/"}#{anchor}"')
+    title, desc = html.escape(d["title"]), html.escape(d["desc"])
+    doc = re.sub(r"<title>.*?</title>", lambda m: f"<title>{title}</title>", doc)
+    doc = re.sub(r'<meta name="description" content=".*?">', lambda m: f'<meta name="description" content="{desc}">', doc)
+    pair = PAIRS.get(path)
+    en_path, es_path = (pair, path) if es else (path, pair)
+    alts = f'<link rel="canonical" href="{SITE}/{path}/">'
+    if pair:
+        alts += f'\n<link rel="alternate" hreflang="en" href="{SITE}/{en_path}/">\n<link rel="alternate" hreflang="es" href="{SITE}/{es_path}/">'
+        doc = doc.replace('<a href="/" hreflang="en"', f'<a href="/{en_path}/" hreflang="en"').replace('<a href="/es/" hreflang="es"', f'<a href="/{es_path}/" hreflang="es"')
+    alts += "".join(f'\n<script type="application/ld+json">{x}</script>' for x in d["ld"])
+    doc = re.sub(r'<link rel="alternate" hreflang="en".*?\n<link rel="alternate" hreflang="es".*?>', lambda m: alts, doc)
+    # esos casos no existen en español: se enlaza la versión en inglés
+    doc = re.sub(r'href="/es/nuestro-trabajo/([\w-]+)/"', r'href="/our-work/\1/"', doc)
+    if path == "thank-you":
+        doc = doc.replace("<head>", '<head>\n<meta name="robots" content="noindex">')
+    return doc
+
+
+def write(rel, doc):
+    f = ROOT / rel / "index.html"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(doc, encoding="utf-8", newline="\n")
+
+
 if __name__ == "__main__":
-    (ROOT / "index.html").write_text(page("en"), encoding="utf-8", newline="\n")
-    (ROOT / "es").mkdir(exist_ok=True)
-    (ROOT / "es" / "index.html").write_text(page("es"), encoding="utf-8", newline="\n")
-    print("OK")
+    write("", home("en"))
+    write("es", home("es"))
+    paths = ["", "es/"]
+    for f in sorted((ROOT / "content").glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        write(d["path"], inner(d))
+        if d["path"] != "thank-you":
+            paths.append(d["path"] + "/")
+    urls = "".join(f"<url><loc>{SITE}/{p}</loc></url>" for p in paths)
+    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    print("OK", len(paths), "páginas")

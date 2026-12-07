@@ -1,0 +1,24 @@
+{
+ "path": "blog",
+ "title": "Blog | All Digital Media",
+ "desc": "Insights on Experience Marketing, AI automation, and growing service businesses. Practical strategies from 20+ years in the field.",
+ "ld": [],
+ "sections": [
+  {
+   "cls": "blog-hero",
+   "html": "<div class=\"blog-hero-content\"> <div class=\"blog-badge reveal\">INSIGHTS &amp; STRATEGY</div> <h1 class=\"blog-headline reveal\">The Experience Marketing Blog</h1> <p class=\"blog-sub reveal\">Practical strategies for service businesses that want to grow smarter — not louder.</p> </div>"
+  },
+  {
+   "cls": "blog-featured",
+   "html": "<div class=\"blog-container\"> <a href=\"/blog/experience-gap-why-great-businesses-lose/\" class=\"blog-featured-card reveal-scale\"> <div class=\"blog-featured-img\"> <img src=\"/images/outperform-your-competitors.webp\" alt=\"You&#x27;re Better Than Your Competition. So Why Are They Winning?\"> <div class=\"blog-featured-badge\">Latest</div> </div> <div class=\"blog-featured-info\"> <div class=\"blog-meta g-tags\"> <span class=\"blog-category\">Strategy</span> <span class=\"blog-date\">February 18, 2026</span> </div> <h2>You're Better Than Your Competition. So Why Are They Winning?</h2> <p>Great service businesses are losing clients to worse competitors every day. It's not about quality — it's about the marketing experience around your business. Here's what changed, and what you can do about it.</p> <div class=\"blog-read-more\">Read Article →</div> </div> </a> </div>"
+  },
+  {
+   "cls": "blog-grid-section",
+   "html": "<div class=\"blog-container\"> <div class=\"blog-grid g-grid\"> <a href=\"/blog/what-is-experience-marketing/\" class=\"blog-card reveal g-card\"> <div class=\"blog-card-img\"> <img src=\"https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&amp;h=630&amp;fit=crop\" alt=\"What Is Experience Marketing? (And Why It&#x27;s Replacing Traditional Agencies)\"> </div> <div class=\"blog-card-body\"> <div class=\"blog-meta g-tags\"> <span class=\"blog-category\">Strategy</span> <span class=\"blog-date\">Feb 14</span> </div> <h3>What Is Experience Marketing? (And Why It's Replacing Traditional Agencies)</h3> <p>Most marketing agencies sell ads. Experience Marketing rebuilds the entire journey your customers go through — from first Google search to five-star review. Here's why it matters.</p> </div> </a><a href=\"/blog/ai-voice-agents-service-businesses/\" class=\"blog-card reveal g-card\"> <div class=\"blog-card-img\"> <img src=\"https://images.unsplash.com/photo-1596524430615-b46475ddff6e?w=1200&amp;h=630&amp;fit=crop\" alt=\"AI Voice Agents: Why Service Businesses Are Answering Every Call (Without Hiring Anyone)\"> </div> <div class=\"blog-card-body\"> <div class=\"blog-meta g-tags\"> <span class=\"blog-category\">AI Solutions</span> <span class=\"blog-date\">Feb 10</span> </div> <h3>AI Voice Agents: Why Service Businesses Are Answering Every Call (Without Hiring Anyone)</h3> <p>Missed calls cost service businesses thousands per month. AI voice agents answer 24/7, book appointments, and sound just like your team. Here's how they work.</p> </div> </a><a href=\"/blog/google-reviews-trust-factor/\" class=\"blog-card reveal g-card\"> <div class=\"blog-card-img\"> <img src=\"https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=1200&amp;h=630&amp;fit=crop\" alt=\"The Trust Factor: How Google Reviews Actually Drive Revenue (Not Just Ego)\"> </div> <div class=\"blog-card-body\"> <div class=\"blog-meta g-tags\"> <span class=\"blog-category\">Marketing</span> <span class=\"blog-date\">Feb 6</span> </div> <h3>The Trust Factor: How Google Reviews Actually Drive Revenue (Not Just Ego)</h3> <p>88% of consumers trust online reviews as much as personal recommendations. Here's how smart businesses turn every happy customer into a five-star review.</p> </div> </a> </div> </div>"
+  },
+  {
+   "cls": "blog-cta",
+   "html": "<div class=\"blog-cta-inner reveal\"> <h2>Ready to see what your customers actually experience?</h2> <p>Get a free audit of your entire customer journey — delivered in 48 hours.</p> <a href=\"/free-audit/\" class=\"blog-cta-btn g-btn\">Get Your Free Audit →</a> </div>"
+  }
+ ]
+}
