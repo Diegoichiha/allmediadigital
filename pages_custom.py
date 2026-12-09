@@ -36,7 +36,7 @@ def hero(path, h1):
 
 
 def intro(eyebrow, lead, actions, chips):
-    return (f'<section class="inner light intro-x inf-intro"><div class="wrap"><div class="inf-intro-top"><div><div class="eyebrow">{eyebrow}</div><p>{lead}</p></div>'
+    return (f'<section class="inner dark intro-x inf-intro"><div class="wrap"><div class="inf-intro-top"><div><div class="eyebrow">{eyebrow}</div><p>{lead}</p></div>'
             f'<div class="g-actions">{actions}</div></div><div class="inf-chips">{chips}</div></div></section>')
 
 
@@ -54,7 +54,7 @@ def en(audit):
     cases = [("clock", "After-hours lead response"), ("filter", "Qualification and intake workflows"), ("send", "Follow-up by SMS and email"),
              ("cal", "Booking reminders and reactivation"), ("loop", "Internal automations that reduce manual work")]
     chips = "".join(f'<div class="inf-chip"><i>{ic(i)}</i><span>{t}</span></div>' for i, t in cases)
-    h = hero("ai-solutions", "AI is part of the system — not the headline.") + intro("Managed AI solutions",
+    h = hero("ai-solutions", "AI is part of the system, not the headline.") + intro("Managed AI solutions",
              "We use AI where it improves speed-to-lead, qualification, follow-up and consistency. You do not buy another tool to manage. You get a business system that works faster and cleaner.", btn, chips)
     flow = sec("light", head("Where AI helps most", "When a lead comes in, minutes matter.",
                               "Especially for legal, dental / med spa and high-ticket home services. AI closes the gap between inquiry and human follow-up without forcing your team to be online 24/7.") + f'''

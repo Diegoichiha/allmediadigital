@@ -996,3 +996,36 @@ main p a,main li a,main .x-project-card-link,footer a,.nav a,header nav a,main .
 .intro-x b,.intro-x strong{margin-right:.45em}
 .intro-x .g-grid b,.intro-x .g-grid strong{display:block;margin:0 0 4px}
 @media(max-width:640px){.page-hero-x{height:300px!important}.inf-intro-top{gap:22px}.intro-x{padding:44px 0!important}}
+
+/* regla: títulos sin palabras huérfanas */
+h1,h2,h3,h4,.bl-ft,.x-featured-info h2{text-wrap:balance}
+p,li{text-wrap:pretty}
+
+/* AI Solutions: franja oscura horizontal */
+.inf-intro{background:radial-gradient(60% 140% at 85% 0,#132346 0,transparent 65%),var(--night)!important;border-bottom:1px solid #ffffff14}
+.inf-intro p{color:#c4c9d6!important}
+.inf-intro .eyebrow{color:var(--accent-2)}
+.inf-intro-top{align-items:center}
+.inf-intro-top>*{margin-top:0!important}
+.inf-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:clamp(32px,4vw,48px)!important}
+.inf-chips>.inf-chip{margin-top:0!important;align-items:center;gap:14px;padding:16px 18px;border:1px solid #ffffff1f;border-radius:18px;background:linear-gradient(160deg,#ffffff12,#ffffff05);backdrop-filter:blur(8px);min-height:78px;transition:transform .4s var(--ease),border-color .3s,background .3s,box-shadow .4s}
+.inf-chips>.inf-chip:hover{transform:translateY(-4px);border-color:#d4713a99;background:linear-gradient(160deg,#d4713a26,#ffffff08);box-shadow:0 22px 40px -24px #d4713a99}
+.inf-chip>i{width:42px;height:42px;padding:10px;border-radius:12px;background:#d4713a2e;color:var(--accent-2)}
+.inf-chip>span{color:#fff;font-size:15px!important;line-height:1.35!important}
+.inf-chip>span small{color:#aab1c2;font-size:12.5px!important}
+.inf-chip>u{color:#7fe0a5}
+
+/* espaciado compacto */
+.inner:not(.page-hero-x):not(.intro-x){padding:clamp(44px,5vw,72px) 0!important}
+.intro-x{padding:clamp(30px,3.4vw,46px) 0!important}
+.intro-x+.inner:not(.dark){padding-top:clamp(24px,3vw,40px)!important}
+.bl-list{padding:clamp(24px,3vw,40px) 0 clamp(48px,5vw,72px)!important}
+.bl-article{padding:clamp(36px,4vw,56px) 0 clamp(36px,4vw,56px)!important}
+.bl-news,.bl-more{padding:clamp(44px,5vw,72px) 0!important}
+.bl-cta{padding:clamp(52px,6vw,84px) 0!important}
+.inf{padding:clamp(48px,5.5vw,80px) 0!important}
+.inf-head{margin-bottom:clamp(26px,3.4vw,44px)}
+.inf-chips{margin-top:clamp(22px,2.6vw,32px)!important}
+.inner .wrap>*+.g-grid,.inner .wrap>*+.g-actions{margin-top:clamp(20px,2.4vw,32px)}
+.intro-x [class*=container]{gap:20px 40px}
+.bl-pintro .wrap{gap:14px}

@@ -9,7 +9,7 @@
  "sections": [
   {
    "cls": "hero dark-bg",
-   "html": "<div class=\"container hero-grid two-col\"> <div> <div class=\"eyebrow\">Managed AI solutions</div> <h1>AI is part of the system — not the headline.</h1> <p class=\"lead\">We use AI where it improves speed-to-lead, qualification, follow-up, and consistency. You do not buy another tool to manage. You get a business system that works faster and cleaner.</p> <div class=\"hero-actions\"> <a href=\"/free-audit/\" class=\"btn-primary-cta g-btn\">Get Your Free Audit</a> </div> </div> <div class=\"hero-panel\"> <h3>Common use cases</h3> <ul> <li>After-hours lead response</li> <li>Qualification and intake workflows</li> <li>Follow-up by SMS and email</li> <li>Booking reminders and reactivation</li> <li>Internal automations that reduce manual work</li> </ul> </div> </div>"
+   "html": "<div class=\"container hero-grid two-col\"> <div> <div class=\"eyebrow\">Managed AI solutions</div> <h1>AI is part of the system, not the headline.</h1> <p class=\"lead\">We use AI where it improves speed-to-lead, qualification, follow-up, and consistency. You do not buy another tool to manage. You get a business system that works faster and cleaner.</p> <div class=\"hero-actions\"> <a href=\"/free-audit/\" class=\"btn-primary-cta g-btn\">Get Your Free Audit</a> </div> </div> <div class=\"hero-panel\"> <h3>Common use cases</h3> <ul> <li>After-hours lead response</li> <li>Qualification and intake workflows</li> <li>Follow-up by SMS and email</li> <li>Booking reminders and reactivation</li> <li>Internal automations that reduce manual work</li> </ul> </div> </div>"
   },
   {
    "cls": "section light-bg g-grid",
