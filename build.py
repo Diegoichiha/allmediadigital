@@ -458,7 +458,6 @@ def inner(d):
         src = fx.grids(s["html"])
         if head:
             src = fx.mark_title(src)
-        content = re.sub(r'class="([^"]*)"', lambda m: f'class="{scope(m[1])}"', src)
         style = fx.hero_style(path) if head else ""
         if head and not style:
             m = re.search(r'<div class="cs-hero-image[^"]*">\s*<img src="([^"]+)"[^>]*>\s*</div>', src)
@@ -467,6 +466,7 @@ def inner(d):
                 src = src.replace(m[0], "")
             else:
                 style = fx.hero_style("default")
+        content = re.sub(r'class="([^"]*)"', lambda m: f'class="{scope(m[1])}"', src)
         body.append(f'<section class="inner {tone}{head} {scope(cls)}"{style}><div class="wrap rv">{content}</div></section>')
     main = '<main class="inner-main">\n' + (d["raw"] if d.get("raw") else "\n".join(body)) + "\n</main>"
     doc = re.sub(r"<main>.*</main>", lambda m: main, doc, flags=re.S)
