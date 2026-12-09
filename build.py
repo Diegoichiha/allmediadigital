@@ -2,6 +2,7 @@
 """Genera el sitio: portadas (EN/ES) y páginas internas desde content/*.json.  Uso: python build.py"""
 import hashlib
 import blog
+import fx
 import html
 import json
 import re
@@ -453,8 +454,12 @@ def inner(d):
             light += 1
             tone = "light" + (" alt" if light % 2 == 0 else "")
         head = " page-hero-x" if not body else ""
-        content = re.sub(r'class="([^"]*)"', lambda m: f'class="{scope(m[1])}"', s["html"])
-        body.append(f'<section class="inner {tone}{head} {scope(cls)}"><div class="wrap rv">{content}</div></section>')
+        src = fx.grids(s["html"])
+        if head:
+            src = fx.mark_title(src)
+        content = re.sub(r'class="([^"]*)"', lambda m: f'class="{scope(m[1])}"', src)
+        style = fx.hero_style(path) if head else ""
+        body.append(f'<section class="inner {tone}{head} {scope(cls)}"{style}><div class="wrap rv">{content}</div></section>')
     main = '<main class="inner-main">\n' + (d["raw"] if d.get("raw") else "\n".join(body)) + "\n</main>"
     doc = re.sub(r"<main>.*</main>", lambda m: main, doc, flags=re.S)
     doc = re.sub(r'<div class="promo">.*?</div>\n', "", doc)

@@ -340,6 +340,15 @@
     }
   });
 
+  // trabajos: filtros por etiqueta
+  const fbtns = $$('.x-filter-btn');
+  if (fbtns.length) fbtns.forEach(b => b.addEventListener('click', () => {
+    fbtns.forEach(x => x.classList.toggle('x-active', x === b));
+    const f = b.textContent.trim().toLowerCase();
+    $$('.x-projects-grid > *').forEach(c => { c.hidden = f !== 'all' && !$$('.g-tags span', c).some(s => s.textContent.trim().toLowerCase().includes(f.split(' ')[0])); });
+  }));
+  document.querySelectorAll('.x-filter-btn').forEach(b => { if (b.classList.contains('x-active')) b.classList.add('x-active'); });
+
   // menú: página actual y desplegables táctiles
   const here = location.pathname.replace(/index\.html$/, '');
   $$('nav.main a').forEach(a => {
