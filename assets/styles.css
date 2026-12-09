@@ -1040,3 +1040,4 @@ main.inner-main>.intro-x+section.light:not(.alt),main.inner-main>.intro-x+.bl-li
 main.inner-main>.inf+.inf.light{padding-top:0!important}
 main.inner-main>section.inner.inner.inner:not(.page-hero-x){padding-top:var(--sec-y)!important;padding-bottom:var(--sec-y)!important}
 main.inner-main>.intro-x.inner+section.inner.inner.inner.light:not(.alt){padding-top:0!important}
+main.inner-main>.intro-x.dark+section.inner.inner.inner.light:not(.alt){padding-top:var(--sec-y)!important}
