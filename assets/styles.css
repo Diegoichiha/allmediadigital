@@ -1029,3 +1029,14 @@ p,li{text-wrap:pretty}
 .inner .wrap>*+.g-grid,.inner .wrap>*+.g-actions{margin-top:clamp(20px,2.4vw,32px)}
 .intro-x [class*=container]{gap:20px 40px}
 .bl-pintro .wrap{gap:14px}
+
+/* padding vertical uniforme en todas las secciones */
+:root{--sec-y:clamp(56px,5.6vw,80px)}
+.inner:not(.page-hero-x),.inf,.bl-list,.bl-article,.bl-news,.bl-more,.bl-cta,.intro-x{padding-top:var(--sec-y)!important;padding-bottom:var(--sec-y)!important}
+.intro-x+.inner.light:not(.alt),.intro-x+.bl-list{padding-top:0!important}
+.inner.light:not(.alt):has(+.intro-x){padding-bottom:var(--sec-y)!important}
+main.inner-main>section:not(.page-hero-x){padding-top:var(--sec-y)!important;padding-bottom:var(--sec-y)!important}
+main.inner-main>.intro-x+section.light:not(.alt),main.inner-main>.intro-x+.bl-list{padding-top:0!important}
+main.inner-main>.inf+.inf.light{padding-top:0!important}
+main.inner-main>section.inner.inner.inner:not(.page-hero-x){padding-top:var(--sec-y)!important;padding-bottom:var(--sec-y)!important}
+main.inner-main>.intro-x.inner+section.inner.inner.inner.light:not(.alt){padding-top:0!important}
