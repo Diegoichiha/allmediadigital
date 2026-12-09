@@ -340,6 +340,18 @@
     }
   });
 
+  // menú: página actual y desplegables táctiles
+  const here = location.pathname.replace(/index\.html$/, '');
+  $$('nav.main a').forEach(a => {
+    if (a.pathname === here) { a.classList.add('on'); const d = a.closest('.dd'); if (d) d.classList.add('has-on'); }
+  });
+  $$('.dd-btn').forEach(b => b.addEventListener('click', () => {
+    const d = b.parentElement, open = !d.classList.contains('open');
+    $$('.dd.open').forEach(x => { x.classList.remove('open'); $('.dd-btn', x).setAttribute('aria-expanded', 'false'); });
+    if (open) { d.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  }));
+  document.addEventListener('click', e => { if (!e.target.closest('.dd')) $$('.dd.open').forEach(x => x.classList.remove('open')); });
+
   // highlight current section in the nav
   const links = $$('nav.main a[href^="#"]');
   const spy = new IntersectionObserver(es => es.forEach(e => {

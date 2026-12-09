@@ -239,8 +239,34 @@ def page(lang):
 
     title = t("All Digital Media | Learn how to grow your business with marketing &amp; AI", "All Digital Media | Aprende a hacer crecer tu negocio con marketing e IA")
     desc = t("Marketing strategies, AI and one connected system to turn visibility into booked clients.", "Estrategias de marketing, IA y un sistema conectado para convertir visibilidad en clientes que reservan.")
-    nav = [("#system", t("How it works", "Cómo funciona")), ("#topics", t("What you'll learn", "Qué aprenderás")), ("#work", t("Our work", "Trabajos")), ("#insights", "Blog"), (SITE + "/contact", t("Contact", "Contacto"))]
-    nav_html = "".join(f'<a href="{h}">{x}</a>' for h, x in nav)
+    if es:
+        groups = [
+            ("Servicios", [("/es/marketing-experiencial", "Marketing experiencial", "Todo el recorrido de tu cliente"),
+                           ("/es/soluciones-ia", "Soluciones de IA", "Captación y seguimiento automáticos"),
+                           ("/es/automatizacion-de-mercadeo", "Automatización de mercadeo", "CRM, correo y mensajes conectados"),
+                           ("/es/manago-ai", "ManagO AI", "Marketing moderno con IA"),
+                           ("/es/markethink-ecommerce", "Markethink ecommerce", "Agentes de IA para tu tienda"),
+                           ("/es/salesmanago", "SALESmanago", "Plataforma de automatización")]),
+        ]
+        links = [("/es/nuestro-trabajo", "Trabajos"), ("/es/blog", "Blog"), ("/es/contacto", "Contacto")]
+    else:
+        groups = [
+            ("Services", [("/experience-marketing", "Experience marketing", "The whole customer journey"),
+                          ("/ai-solutions", "AI solutions", "Lead capture and follow-up on autopilot"),
+                          ("/growth-partners", "Growth Partners", "We invest in your growth"),
+                          ("/services/law-firm-marketing", "Law firm marketing", "A system that drives cases"),
+                          ("/pricing", "Pricing", "Simple managed plans")]),
+            ("Industries", [("/industries/legal", "Legal", "Marketing for law firms"),
+                            ("/industries/medical", "Medical", "Marketing for practices"),
+                            ("/marketing-for-personal-injury-lawyers", "Personal injury lawyers", "More qualified cases"),
+                            ("/marketing-for-interior-designers", "Interior designers", "Premium positioning"),
+                            ("/la-interior-designers-branding", "LA interior designers", "Branding that raises minimums")]),
+        ]
+        links = [("/our-work", "Our work"), ("/blog", "Blog"), ("/contact", "Contact")]
+    nav_html = "".join(
+        f'<div class="dd"><button type="button" class="dd-btn" aria-expanded="false">{name}<i aria-hidden="true"></i></button><div class="dd-menu">'
+        + "".join(f'<a href="{SITE}{h}"><b>{x}</b><small>{d}</small></a>' for h, x, d in items) + "</div></div>" for name, items in groups)
+    nav_html += "".join(f'<a href="{SITE}{h}">{x}</a>' for h, x in links)
     free = t("Free audit", "Auditoría gratis")
     login = t("Log in", "Ingresar")
 
@@ -392,8 +418,8 @@ def page(lang):
   <div class="wrap">
     <div class="foot">
       <div><img src="{a}adm-logo.png" alt="All Digital Media" loading="lazy"></div>
-      <nav><h4>{t("Explore", "Explora")}</h4><a href="#system">{t("How it works", "Cómo funciona")}</a><a href="#topics">{t("What you'll learn", "Qué aprenderás")}</a><a href="{SITE}/ai-solutions">{t("AI solutions", "Soluciones de IA")}</a></nav>
-      <nav><h4>{t("Company", "Empresa")}</h4><a href="{SITE}/our-work">{t("Our work", "Trabajos")}</a><a href="{SITE}/blog">Blog</a><a href="{SITE}/pricing">{t("Pricing", "Precios")}</a><a href="{SITE}/growth-partners">Growth Partners</a><a href="{SITE}/contact">{t("Contact", "Contacto")}</a></nav>
+      <nav><h4>{t("Explore", "Explora")}</h4><a href="{SITE}{"/es/marketing-experiencial" if es else "/experience-marketing"}">{t("Experience marketing", "Marketing experiencial")}</a><a href="{SITE}{"/es/soluciones-ia" if es else "/ai-solutions"}">{t("AI solutions", "Soluciones de IA")}</a><a href="{base}#system">{t("How it works", "Cómo funciona")}</a><a href="{base}#topics">{t("What you'll learn", "Qué aprenderás")}</a></nav>
+      <nav><h4>{t("Company", "Empresa")}</h4><a href="{SITE}{"/es/nuestro-trabajo" if es else "/our-work"}">{t("Our work", "Trabajos")}</a><a href="{SITE}{"/es/blog" if es else "/blog"}">Blog</a>{"" if es else f'<a href="{SITE}/pricing">Pricing</a><a href="{SITE}/growth-partners">Growth Partners</a>'}<a href="{SITE}{"/es/contacto" if es else "/contact"}">{t("Contact", "Contacto")}</a></nav>
       <div><h4>{t("Still have questions?", "¿Tienes preguntas?")}</h4><p style="margin-bottom:18px">{t("We build and manage the growth system behind your business.", "Construimos y gestionamos el sistema de crecimiento de tu negocio.")}</p><a class="btn btn-a" href="{SITE}/contact">{t("Contact us", "Escríbenos")}</a></div>
     </div>
     <div class="legal"><span>© 2026 All Digital Media. {t("All rights reserved.", "Todos los derechos reservados.")}</span></div>
