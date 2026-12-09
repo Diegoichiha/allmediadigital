@@ -349,6 +349,15 @@
   }));
   document.querySelectorAll('.x-filter-btn').forEach(b => { if (b.classList.contains('x-active')) b.classList.add('x-active'); });
 
+  // pestañas de casos
+  $$('.inf-tablist').forEach(list => {
+    const root = list.parentElement;
+    $$('button', list).forEach(b => b.addEventListener('click', () => {
+      $$('button', list).forEach(x => x.classList.toggle('on', x === b));
+      $$('.inf-panelcase', root).forEach(p => p.classList.toggle('on', p.dataset.panel === b.dataset.tab));
+    }));
+  });
+
   // menú: página actual y desplegables táctiles
   const here = location.pathname.replace(/index\.html$/, '');
   $$('nav.main a').forEach(a => {

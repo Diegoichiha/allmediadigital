@@ -3,6 +3,7 @@
 import hashlib
 import blog
 import fx
+import pages_custom
 import html
 import json
 import re
@@ -459,6 +460,13 @@ def inner(d):
             src = fx.mark_title(src)
         content = re.sub(r'class="([^"]*)"', lambda m: f'class="{scope(m[1])}"', src)
         style = fx.hero_style(path) if head else ""
+        if head and not style:
+            m = re.search(r'<div class="cs-hero-image[^"]*">\s*<img src="([^"]+)"[^>]*>\s*</div>', src)
+            if m:
+                style = f' style="--hero:url({m[1]})"'
+                src = src.replace(m[0], "")
+            else:
+                style = fx.hero_style("default")
         body.append(f'<section class="inner {tone}{head} {scope(cls)}"{style}><div class="wrap rv">{content}</div></section>')
     main = '<main class="inner-main">\n' + (d["raw"] if d.get("raw") else "\n".join(body)) + "\n</main>"
     doc = re.sub(r"<main>.*</main>", lambda m: main, doc, flags=re.S)
@@ -498,8 +506,15 @@ if __name__ == "__main__":
     write("", home("en"))
     write("es", home("es"))
     paths = ["", "es/"]
+    custom = pages_custom.pages()
+    for d in custom:
+        write(d["path"], inner(d))
+        paths.append(d["path"] + "/")
+    skip = {d["path"] for d in custom}
     for f in sorted((ROOT / "content").glob("*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
+        if d["path"] in skip:
+            continue
         write(d["path"], inner(d))
         if d["path"] != "thank-you":
             paths.append(d["path"] + "/")

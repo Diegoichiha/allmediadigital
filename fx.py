@@ -7,6 +7,8 @@ VOID = {"img", "input", "br", "hr", "source", "meta", "link", "path", "circle", 
 
 U = "https://images.unsplash.com/photo-{}?w=1800&h=1000&fit=crop&q=70&auto=format"
 HERO = {
+    "default": "1497366216548-37526070297c", "thank-you": "1522071820081-009f0129c71c",
+    "es/manago-ai": "1553877522-43269d4ea984", "es/markethink-ecommerce": "1552664730-d307ca884978", "es/salesmanago": "1517048676732-d65bc937f952",
     "ai-solutions": "1677442136019-21780ecad995", "es/soluciones-ia": "1677442136019-21780ecad995",
     "experience-marketing": "1552664730-d307ca884978", "es/marketing-experiencial": "1552664730-d307ca884978",
     "our-work": "1558655146-d09347e92766", "es/nuestro-trabajo": "1558655146-d09347e92766",
