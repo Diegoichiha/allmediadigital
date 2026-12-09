@@ -1,0 +1,32 @@
+{
+ "path": "industries/legal",
+ "title": "Legal Growth Systems | All Digital Media",
+ "desc": "ADM helps law firms build a connected growth system across visibility, trust, conversion, and follow-up.",
+ "ld": [],
+ "sections": [
+  {
+   "cls": "hero dark-bg",
+   "html": "<div class=\"container narrow center\"> <div class=\"icon\">⚖️</div> <div class=\"eyebrow\">Industry focus</div> <h1>Managed growth for law firms that cannot afford slow follow-up.</h1> <p class=\"lead\">For appointment-driven legal practices where trust, speed-to-lead, and intake quality directly impact signed cases.</p> <a href=\"/free-audit/\" class=\"btn-primary-cta g-btn\">Request Your Legal Growth Audit</a> </div>"
+  },
+  {
+   "cls": "section light-bg g-grid",
+   "html": "<div class=\"container section-head narrow center g-card\"> <div class=\"eyebrow\">Common problems</div> <h2>Where growth usually breaks</h2> </div> <div class=\"container pain-grid g-card g-grid\"> <div class=\"pain-item g-card\"><span>✗</span><p>High lead costs with inconsistent intake quality</p></div><div class=\"pain-item g-card\"><span>✗</span><p>After-hours calls and form submissions going cold</p></div><div class=\"pain-item g-card\"><span>✗</span><p>Generic websites that do not build immediate trust</p></div><div class=\"pain-item g-card\"><span>✗</span><p>No clear connection between marketing spend and signed cases</p></div> </div>"
+  },
+  {
+   "cls": "section accent-bg g-grid",
+   "html": "<div class=\"container section-head narrow center g-card\"> <div class=\"eyebrow\">What we build</div> <h2>How ADM fixes the system</h2> </div> <div class=\"container solutions-grid g-card g-grid\"> <div class=\"solution-card g-card\"><h3>Trust-first positioning</h3><p>Sharper messaging, stronger proof, and a cleaner digital first impression for the right case types.</p></div><div class=\"solution-card g-card\"><h3>Lead-to-consultation system</h3><p>Faster response, smarter intake, and tighter handoff from inquiry to booked consultation.</p></div><div class=\"solution-card g-card\"><h3>Revenue-connected reporting</h3><p>Better visibility into qualified leads, consultations, and what is actually moving case volume.</p></div> </div>"
+  },
+  {
+   "cls": "section light-bg",
+   "html": "<div class=\"container stats-grid g-grid\"> <div class=\"stat g-card\"><h3>&lt; 5 min</h3><p>Target speed-to-lead window</p></div><div class=\"stat g-card\"><h3>$2K–$50K+</h3><p>Typical high-LTV service range</p></div> </div>"
+  },
+  {
+   "cls": "section light-bg prose-wrap",
+   "html": "<div class=\"container prose\"><h2 id=\"why-legal-is-a-strong-fit-for-adm\">Why legal is a strong fit for ADM</h2>\n<p>Law firms feel every missed lead. One intake delay can mean a lost case, and one weak first impression can push a prospect to the next firm on the list.</p>\n<h2 id=\"what-matters-most\">What matters most</h2>\n<p>For legal, the system has to do four things well:</p>\n<ol>\n<li>Build trust quickly</li>\n<li>Respond fast</li>\n<li>Qualify intelligently</li>\n<li>Show what is producing signed cases</li>\n</ol>\n<h2 id=\"where-we-usually-find-leaks\">Where we usually find leaks</h2>\n<p>The most common issues are slow callback times, weak intake handoff, thin proof on the website, and reporting that stops at clicks instead of consultations and retained matters.</p></div>"
+  },
+  {
+   "cls": "section quote-section",
+   "html": "<div class=\"container narrow center\"> <blockquote>“They focused on the business problems behind the leads, not just the ads.”</blockquote> — Managing Partner, Legal client example </div>"
+  }
+ ]
+}

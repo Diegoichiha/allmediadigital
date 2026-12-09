@@ -26,7 +26,8 @@
     const groups = [
       ['.center > .eyebrow, .center > h2, .compare h2, .faq h2', 'focus'],
       ['.band-box, .player, .rail, .work-track, .arrows, .demo > p, .blog .wrap > p', 'up'],
-      ['.press li, .team figure, .say, .timeline li, .foot > *', 'zoom'],
+      ['.press li, .team figure, .say, .timeline li, .foot > *, .bl-card, .bl-feature, .bl-newsbox', 'zoom'],
+      ['.bl-hero .wrap > *, .bl-phero .wrap > *, .bl-cover .wrap, .bl-authorbox, .bl-mh, .bl-cta .wrap > *', 'up'],
       ['.feature .copy, .vs .old, .guar .seal, .founder > img, .faq h2 ~ * details, .audit > div:first-child', 'left'],
       ['.feature .visual, .vs .new, .guar > div:last-child, .founder > div, .audit > :last-child', 'right'],
       ['.faq details', 'up'],
@@ -71,6 +72,38 @@
       if (scrollY + innerHeight < document.documentElement.scrollHeight - 4) return;
       els.forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 80) set(el, true); });
     }, { passive: true });
+  }
+
+  // blog: filtros, progreso de lectura, contenido lateral y compartir
+  const chips = $$('.bl-filters button');
+  if (chips.length) chips.forEach(b => b.addEventListener('click', () => {
+    chips.forEach(x => x.classList.toggle('on', x === b));
+    $$('.bl-card').forEach(c => { c.hidden = b.dataset.f !== 'all' && c.dataset.cat !== b.dataset.f; });
+  }));
+  const prose = $('.bl-prose');
+  if (prose) {
+    const bar = $('.bl-progress'), toc = $('.bl-toc nav'), heads = $$('h2', prose);
+    heads.forEach((h, i) => { if (!h.id) h.id = 'sec-' + (i + 1); });
+    toc.innerHTML = heads.map(h => `<a href="#${h.id}">${h.textContent}</a>`).join('');
+    const links = $$('a', toc);
+    const mark = () => {
+      const r = prose.getBoundingClientRect(), total = r.height - innerHeight * .6;
+      bar.style.transform = `scaleX(${Math.min(1, Math.max(0, -r.top / Math.max(1, total)))})`;
+      let cur = 0;
+      heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 160) cur = i; });
+      links.forEach((a, i) => a.classList.toggle('on', i === cur));
+    };
+    addEventListener('scroll', mark, { passive: true });
+    mark();
+    const here = encodeURIComponent(location.href.split('#')[0]), title = encodeURIComponent(document.title);
+    $('[data-li]').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + here;
+    $('[data-x]').href = 'https://twitter.com/intent/tweet?url=' + here + '&text=' + title;
+    const cp = $('[data-copy]'), label = cp.textContent;
+    cp.addEventListener('click', () => {
+      (navigator.clipboard ? navigator.clipboard.writeText(location.href.split('#')[0]) : Promise.reject()).catch(() => {}).finally(() => {
+        cp.textContent = '✓'; setTimeout(() => { cp.textContent = label; }, 1600);
+      });
+    });
   }
 
   // sello de 48 horas: cuenta desde cero cada vez que entra en pantalla

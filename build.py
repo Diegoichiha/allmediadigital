@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Genera el sitio: portadas (EN/ES) y páginas internas desde content/*.json.  Uso: python build.py"""
 import hashlib
+import blog
 import html
 import json
 import re
@@ -208,25 +209,20 @@ def page(lang):
         why_html += f'<div class="feature wrap" id="why{i + 1}"><div class="copy rv"><div class="steps">{steps}</div><div class="eyebrow">{t("Why All Digital Media", "Por qué All Digital Media")}</div><h3>{h}</h3><p>{p}</p><a class="btn btn-o dark" href="{href}">{cta} <i>→</i></a></div>{visuals[i]}</div>'
 
     # ---------- blog ----------
-    posts = [
-        ("experience-gap-why-great-businesses-lose", t("Strategy", "Estrategia"), t("You're better than your competition. So why are they winning?", "Eres mejor que tu competencia. ¿Por qué te están ganando?"), t("Quality isn't enough: what counts is the marketing experience around your business, and what you can do about it.", "La calidad no basta: cuenta la experiencia de marketing que rodea tu negocio, y lo que puedes hacer al respecto.")),
-        ("what-is-experience-marketing", t("Strategy", "Estrategia"), t("What is experience marketing?", "¿Qué es el marketing experiencial?"), t("Rebuild the whole customer journey, from the first Google search to the five-star review.", "Reconstruye todo el recorrido del cliente, desde la primera búsqueda en Google hasta la reseña de cinco estrellas.")),
-        ("ai-voice-agents-service-businesses", t("AI solutions", "Soluciones de IA"), t("AI voice agents: answer every call without hiring anyone", "Agentes de voz con IA: contesta cada llamada sin contratar"), t("Missed calls are expensive. Here is how voice agents answer 24/7 and book appointments.", "Las llamadas perdidas cuestan caro. Así responden 24/7 y agendan citas los agentes de voz.")),
-        ("google-reviews-trust-factor", "Marketing", t("The trust factor: how Google reviews drive revenue", "El factor confianza: cómo las reseñas de Google generan ingresos"), t("How smart businesses turn happy customers into five-star reviews.", "Cómo los negocios inteligentes convierten clientes felices en reseñas de cinco estrellas.")),
-    ]
-    read = t("Read article →", "Leer artículo (en inglés) →")
-    # (icono, foto de apoyo) de cada hito
-    post_art = [
-        ('<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>', "1542744173-8e7e53415bb0"),
-        ('<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>', "1556742049-0cfed4f6a45d"),
-        ('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/>', "1600880292089-90a7e086ee0c"),
-        ('<path d="M12 3l2.700 5.600 6.100.800-4.500 4.200 1.100 6-5.400-3-5.400 3 1.100-6-4.500-4.200 6.100-.800Z"/>', "1521737604893-d14cc237f11d"),
-    ]
-    post_html = "".join(
-        f'<li><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24">{icon}</svg></span>'
-        f'<a class="post" href="{SITE}/blog/{slug}"><img src="https://images.unsplash.com/photo-{photo}?w=640&h=760&fit=crop&crop=faces&q=72&auto=format" alt="" loading="lazy" decoding="async">'
-        f'<em aria-hidden="true">{i:02d}</em><small>{cat}</small><b>{h}</b><p>{p}</p><span>{read}</span></a></li>'
-        for i, ((slug, cat, h, p), (icon, photo)) in enumerate(zip(posts, post_art), 1))
+    icons = {"ai-creative": '<path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800ZM19 16l.8 2.200L22 19l-2.200.8L19 22l-.8-2.200L16 19l2.200-.8Z"/>',
+             "strategy": '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
+             "ai-solutions": '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/>',
+             "marketing": '<path d="M12 3l2.700 5.600 6.100.800-4.500 4.200 1.100 6-5.400-3-5.400 3 1.100-6-4.500-4.200 6.100-.800Z"/>'}
+    latest = blog.load_all()[:4]
+    post_html = ""
+    for i, p in enumerate(latest, 1):
+        v = p["es"] if es and p["es"] else p["en"]
+        cat = p["cat"][1 if es else 0]
+        read = t("Read article", "Leer artículo") if p["es"] or not es else "Leer artículo (en inglés)"
+        cover = p["cover"].replace("w=1600&h=900", "w=640&h=760")
+        post_html += (f'<li><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24">{icons.get(blog.key(p["cat"][0]), icons["marketing"])}</svg></span>'
+                      f'<a class="post" href="{SITE}{blog.url(p, es)}"><img src="{cover}" alt="" loading="lazy" decoding="async">'
+                      f'<em aria-hidden="true">{i:02d}</em><small>{cat}</small><b>{v["title"]}</b><p>{v["desc"]}</p><span>{read}</span></a></li>')
 
     old = [t("3 to 5 vendors that don't talk", "De 3 a 5 proveedores que no se hablan"), t("A different invoice from each", "Una factura distinta de cada uno"), t("No shared strategy", "Sin estrategia compartida"), t("Static monthly reports", "Informes mensuales estáticos"), t("AI tools you have to run alone", "Herramientas de IA que operas por tu cuenta"), t("Leads that slip through", "Prospectos que se escapan")]
     new = [t("One accountable team", "Un solo equipo responsable"), t("One connected system", "Un sistema conectado"), t("Weekly improvements", "Mejoras semanales"), t("Live visibility of the work", "Visibilidad del trabajo en vivo"), t("Expert-led, AI-amplified", "Dirigido por expertos, potenciado por IA"), t("Follow-up from inquiry to booking", "Seguimiento desde la consulta hasta la reserva")]
@@ -397,7 +393,7 @@ def page(lang):
     <div class="foot">
       <div><img src="{a}adm-logo.png" alt="All Digital Media" loading="lazy"></div>
       <nav><h4>{t("Explore", "Explora")}</h4><a href="#system">{t("How it works", "Cómo funciona")}</a><a href="#topics">{t("What you'll learn", "Qué aprenderás")}</a><a href="{SITE}/ai-solutions">{t("AI solutions", "Soluciones de IA")}</a></nav>
-      <nav><h4>{t("Company", "Empresa")}</h4><a href="{SITE}/our-work">{t("Our work", "Trabajos")}</a><a href="{SITE}/blog">Blog</a><a href="{SITE}/contact">{t("Contact", "Contacto")}</a></nav>
+      <nav><h4>{t("Company", "Empresa")}</h4><a href="{SITE}/our-work">{t("Our work", "Trabajos")}</a><a href="{SITE}/blog">Blog</a><a href="{SITE}/pricing">{t("Pricing", "Precios")}</a><a href="{SITE}/growth-partners">Growth Partners</a><a href="{SITE}/contact">{t("Contact", "Contacto")}</a></nav>
       <div><h4>{t("Still have questions?", "¿Tienes preguntas?")}</h4><p style="margin-bottom:18px">{t("We build and manage the growth system behind your business.", "Construimos y gestionamos el sistema de crecimiento de tu negocio.")}</p><a class="btn btn-a" href="{SITE}/contact">{t("Contact us", "Escríbenos")}</a></div>
     </div>
     <div class="legal"><span>© 2026 All Digital Media. {t("All rights reserved.", "Todos los derechos reservados.")}</span></div>
@@ -438,7 +434,7 @@ def inner(d):
     lang = "es" if es else "en"
     doc = home(lang)
     body, light = [], 0
-    for i, s in enumerate(d["sections"]):
+    for i, s in enumerate(d.get("sections", [])):
         cls = s["cls"]
         first = i == 0 or (i == 1 and cls == "hero")
         if cls in ("skip-link", "masthead", "header", "sticky-mobile-cta"):
@@ -453,7 +449,7 @@ def inner(d):
         head = " page-hero-x" if not body else ""
         content = re.sub(r'class="([^"]*)"', lambda m: f'class="{scope(m[1])}"', s["html"])
         body.append(f'<section class="inner {tone}{head} {scope(cls)}"><div class="wrap rv">{content}</div></section>')
-    main = '<main class="inner-main">\n' + "\n".join(body) + "\n</main>"
+    main = '<main class="inner-main">\n' + (d["raw"] if d.get("raw") else "\n".join(body)) + "\n</main>"
     doc = re.sub(r"<main>.*</main>", lambda m: main, doc, flags=re.S)
     doc = re.sub(r'<div class="promo">.*?</div>\n', "", doc)
     doc = re.sub(r'<dialog id="offer".*?</dialog>\n', "", doc)
@@ -496,6 +492,9 @@ if __name__ == "__main__":
         write(d["path"], inner(d))
         if d["path"] != "thank-you":
             paths.append(d["path"] + "/")
+    for d in blog.pages(PAIRS):
+        write(d["path"], inner(d))
+        paths.append(d["path"] + "/")
     urls = "".join(f"<url><loc>{SITE}/{p}</loc></url>" for p in paths)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
