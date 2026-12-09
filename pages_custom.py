@@ -2,6 +2,7 @@
 import fx
 
 ICONS = {
+    "pin": '<path d="M12 21s-7-6.200-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11Z"/><circle cx="12" cy="10" r="2.500"/>',
     "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     "down": '<path d="M7 11V4h9l3 7v3a2 2 0 0 1-2 2h-5l1 4-3-2-3-4"/><path d="M3 11h4v6H3z"/>',
     "wrench": '<path d="M14.700 6.300a4 4 0 0 0-5.400 5.200L3 17.800 6.200 21l6.300-6.300a4 4 0 0 0 5.200-5.400l-2.700 2.700-2.800-.7-.7-2.800Z"/>',
@@ -125,8 +126,62 @@ def es(audit):
     return h + pain + proc + cases + addon + cta
 
 
+def contact(es):
+    T = (lambda en, sp: sp if es else en)
+    audit = T("/free-audit/", "/es/auditoria-gratis/")
+    if es:
+        rows = [("mail", "Correo", '<a href="mailto:contact@alldigitalmedia.com">contact@alldigitalmedia.com</a>'),
+                ("pin", "Ubicación", "Miami, FL"), ("clock", "Tiempo de respuesta", "Menos de 2 horas")]
+    else:
+        rows = [("target", "Best fit", "Appointment-driven, high-LTV service businesses"),
+                ("scale", "Priority verticals", "Legal, dental / med spa, high-ticket home services"),
+                ("spark", "Best next step", f'<a href="{audit}">Request a free audit</a> if you want a diagnosis before a conversation')]
+    info = "".join(f'<li><i>{ic(i)}</i><div><small>{k}</small><span>{v}</span></div></li>' for i, k, v in rows)
+
+    def field(name, label, ph, kind="text", req=True, wide=False):
+        r = " required" if req else ""
+        ctl = (f'<textarea id="f-{name}" name="{name}" placeholder="{ph}" rows="4"{r}></textarea>' if kind == "area"
+               else f'<input id="f-{name}" type="{kind}" name="{name}" placeholder="{ph}"{r}>')
+        return f'<div class="ct-field{" wide" if wide else ""}"><label for="f-{name}">{label}</label>{ctl}</div>'
+
+    fields = (field("name", T("Your name", "Nombre"), T("Jane Smith", "Tu nombre"))
+              + field("business", T("Business name", "Negocio"), T("Your business", "Nombre del negocio"), req=not es)
+              + field("email", T("Email", "Correo"), T("you@business.com", "tu@negocio.com"), "email")
+              + field("phone", T("Phone number", "Teléfono"), "(555) 000-0000", "tel", req=not es)
+              + field("message", T("Where are leads or revenue leaking?", "¿Cómo podemos ayudarte?"),
+                      T("What kind of business do you run, and where do you think leads or revenue are leaking?", "Cuéntanos sobre tu negocio y lo que estás buscando..."),
+                      "area", req=not es, wide=True))
+    name = T("contact", "contact-es")
+    lang = '<input type="hidden" name="lang" value="es">' if es else ""
+    form = f'''<div class="ct-panel"><h3>{T("Contact ADM", "Envíanos un mensaje")}</h3>
+<p>{T("Share the business, the bottleneck, and what you need help fixing.", f'O salta el formulario y <a href="{audit}">obtén tu auditoría gratis</a>.')}</p>
+<form action="/thank-you/" id="contact-form" method="POST" name="{name}" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="{name}">{lang}<p class="hp-wrap"><label>{T("Don't fill this out:", "No llenes esto:")} <input name="bot-field" class="hp" tabindex="-1" autocomplete="off"></label></p>
+<div class="ct-fields">{fields}</div>
+<button type="submit" class="btn btn-a">{T("Send message", "Enviar mensaje")} <i>→</i></button>
+<small>{T("We will reply like operators, not sales robots.", "Sin spam. Sin llamadas automáticas. Respondemos personalmente.")}</small></form></div>'''
+    title = T("Start with context.", "Solo una conversación real.")
+    lead = T("The fastest way to see if we are a fit is to show us where leads are leaking, where follow-up breaks, or what is making growth feel heavier than it should.",
+             "Ya sea que estés listo para empezar o solo tengas curiosidad, nos encantaría escucharte. Sin presión y sin presentaciones corporativas.")
+    h = hero(T("contact", "es/contacto"), T("Tell us about your business.", "Hablemos de tu negocio."))
+    main = sec("light", f'<div class="ct-grid"><div class="ct-copy"><div class="eyebrow">{T("Contact", "Contacto")}</div><h2>{title}</h2><p>{lead}</p><ul class="ct-info">{info}</ul></div>{form}</div>', "ct")
+    if es:
+        paths = [("form", "Auditoría de experiencia gratis", "Descubre lo que tus clientes realmente experimentan, desde la primera búsqueda hasta el seguimiento. Entregada en 48 horas.", audit, "Pedir auditoría"),
+                 ("chat", "¿Tienes una pregunta rápida?", "¿No estás seguro de si somos los indicados? Envía un mensaje y te daremos una respuesta honesta, sin pitch de ventas.", "#contact-form", "Escribir mensaje"),
+                 ("loop", "Consulta de alianzas", "¿Agencia, referido o socio de integración? Nos encantaría explorar cómo trabajar juntos.", "mailto:contact@alldigitalmedia.com", "Enviar correo")]
+        links = "".join(f'<a class="ct-path" href="{u}"><i>{ic(i)}</i><h3>{t}</h3><span>{d}</span><b>{c} <em>→</em></b></a>' for i, t, d, u, c in paths)
+        tail = sec("dark", head("Otras formas de empezar", "Elige el camino que te sirva.") + f'<div class="ct-paths">{links}</div>', "ct")
+    else:
+        tail = sec("dark", f'''<div class="ct-band"><div>{head("Not ready to talk yet?", "Get the diagnosis first.", "Request a free audit if you want a diagnosis before a conversation.").replace('class="inf-head"', 'class="inf-head left"')}</div><a class="btn btn-a" href="{audit}">Request a free audit <i>→</i></a></div>''', "ct")
+    return h + main + tail
+
+
 def pages():
     return [
+        {"path": "contact", "raw": contact(False), "ld": [], "title": "Contact | All Digital Media",
+         "desc": "Tell ADM about your business. We help appointment-driven, high-LTV service businesses diagnose leaks and build one connected growth system."},
+        {"path": "es/contacto", "raw": contact(True), "ld": [], "title": "Contacto — All Digital Media",
+         "desc": "Ponte en contacto con All Digital Media. Comienza con una auditoría de experiencia gratis o escríbenos directamente."},
         {"path": "ai-solutions", "raw": en("/free-audit/"), "ld": [], "title": "AI Solutions | All Digital Media",
          "desc": "Managed AI solutions for service businesses: lead capture, qualification, follow-up and booking support built into one accountable growth system."},
         {"path": "es/soluciones-ia", "raw": es("/es/auditoria-gratis/"), "ld": [], "title": "Soluciones de IA | All Digital Media",
