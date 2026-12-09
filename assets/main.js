@@ -349,6 +349,13 @@
   }));
   document.querySelectorAll('.x-filter-btn').forEach(b => { if (b.classList.contains('x-active')) b.classList.add('x-active'); });
 
+  // línea de tiempo de proceso
+  const steps = $$('.inf-steps');
+  if (steps.length) {
+    const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); so.unobserve(e.target); } }), { threshold: .35 });
+    steps.forEach(s => so.observe(s));
+  }
+
   // pestañas de casos
   $$('.inf-tablist').forEach(list => {
     const root = list.parentElement;

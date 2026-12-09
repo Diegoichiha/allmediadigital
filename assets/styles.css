@@ -914,3 +914,40 @@ mark.g-hl{background:linear-gradient(transparent 64%,#d4713a 64% 90%,transparent
 .inf-core b{display:inline-block;padding:10px 26px;border:1px solid var(--accent);border-radius:40px;font-weight:400}
 @media(max-width:980px){.inf-circle{padding:30px 34px}}
 .inf-metric b{font-size:clamp(44px,5.6vw,84px);white-space:nowrap}
+
+/* escala tipográfica única (todo el sitio) */
+:root{--t-h1:clamp(40px,5.4vw,72px);--t-h2:clamp(32px,3.9vw,52px);--t-h3:clamp(22px,2vw,28px);--t-h4:18px;--t-p:17px;--t-link:15px}
+main h1,.page-hero-x h1{font-size:var(--t-h1)!important;line-height:1.05!important}
+main h2{font-size:var(--t-h2)!important;line-height:1.1!important}
+main h3{font-size:var(--t-h3)!important;line-height:1.2!important}
+main h4{font-size:var(--t-h4)!important;line-height:1.3!important}
+main p,main li,main .lede,.page-hero-x p,.inf-head p,.inf-node p,.inf-case p,.inf-pill span,.inf-nots li span{font-size:var(--t-p)!important;line-height:1.65!important}
+main p a,main li a,main .x-project-card-link,footer a,.nav a,header nav a,main .card a:not(.btn){font-size:var(--t-link)}
+.inf-nots li{font-size:var(--t-h3)!important}
+.inf-nots li span{font-size:inherit!important}
+.inf-pill span small{font-size:13px!important}
+/* línea de tiempo de proceso: alineada y animada */
+.inf-steps{align-items:start}
+.inf-steps>.inf-node,.inf-steps>.inf-node:not(:first-child){margin-top:0!important}
+.inf-steps::before{background:var(--hair);opacity:1;height:2px;top:35px;left:36px;right:36px}
+.inf-steps::after{content:"";position:absolute;top:35px;left:36px;right:36px;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform:scaleX(0);transform-origin:left;box-shadow:0 0 14px #d4713a88;transition:transform 3.2s cubic-bezier(.65,0,.25,1) .3s}
+.inf-steps.go::after{transform:scaleX(1)}
+.inf-steps .inf-node>i{z-index:1;transition:transform .45s var(--ease),background .5s,color .5s,border-color .5s,box-shadow .5s}
+.inf-steps .inf-node>i::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px solid var(--accent);opacity:0;transform:scale(.7)}
+.inf-steps .inf-node h3,.inf-steps .inf-node p,.inf-steps .inf-node em{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.inf-steps.go .inf-node h3,.inf-steps.go .inf-node p,.inf-steps.go .inf-node em{opacity:1;transform:none}
+.inf-steps.go .inf-node:nth-child(1)>i,.inf-steps.go .inf-node:nth-child(1) h3,.inf-steps.go .inf-node:nth-child(1) p,.inf-steps.go .inf-node:nth-child(1) em{transition-delay:.2s}
+.inf-steps.go .inf-node:nth-child(2) h3,.inf-steps.go .inf-node:nth-child(2) p,.inf-steps.go .inf-node:nth-child(2) em{transition-delay:1.1s}
+.inf-steps.go .inf-node:nth-child(3) h3,.inf-steps.go .inf-node:nth-child(3) p,.inf-steps.go .inf-node:nth-child(3) em{transition-delay:2s}
+.inf-steps.go .inf-node:nth-child(4) h3,.inf-steps.go .inf-node:nth-child(4) p,.inf-steps.go .inf-node:nth-child(4) em{transition-delay:2.9s}
+.inf-steps:not(.go) .inf-node>i{transform:scale(.6);opacity:.35}
+.inf-steps.go .inf-node>i{animation:infnode .9s var(--ease) both}
+.inf-steps.go .inf-node:nth-child(1)>i{animation-delay:.2s}.inf-steps.go .inf-node:nth-child(2)>i{animation-delay:1.1s}.inf-steps.go .inf-node:nth-child(3)>i{animation-delay:2s}.inf-steps.go .inf-node:nth-child(4)>i{animation-delay:2.9s}
+.inf-steps.go .inf-node>i::after{animation:infring 1.6s ease-out both}
+.inf-steps.go .inf-node:nth-child(1)>i::after{animation-delay:.3s}.inf-steps.go .inf-node:nth-child(2)>i::after{animation-delay:1.2s}.inf-steps.go .inf-node:nth-child(3)>i::after{animation-delay:2.1s}.inf-steps.go .inf-node:nth-child(4)>i::after{animation-delay:3s}
+@keyframes infnode{0%{transform:scale(.6);opacity:.35}60%{transform:scale(1.14);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes infring{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.5)}}
+.inf-steps.three.go .inf-node:nth-child(1) h3,.inf-steps.three.go .inf-node:nth-child(1) p{transition-delay:.2s}
+.inf-steps.three .inf-node:nth-child(3)>i{animation-delay:2s}
+@media(max-width:980px){.inf-steps::after{display:none}.inf-steps .inf-node h3,.inf-steps .inf-node p,.inf-steps .inf-node em{transition-delay:0s!important}}
+@media(prefers-reduced-motion:reduce){.inf-steps::after{transform:none;transition:none}.inf-steps .inf-node *{opacity:1!important;transform:none!important;animation:none!important}}
