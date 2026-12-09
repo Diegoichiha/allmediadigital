@@ -7,7 +7,7 @@ VOID = {"img", "input", "br", "hr", "source", "meta", "link", "path", "circle", 
 
 U = "https://images.unsplash.com/photo-{}?w=1800&h=1000&fit=crop&q=70&auto=format"
 HERO = {
-    "default": "1497366216548-37526070297c", "thank-you": "1522071820081-009f0129c71c",
+    "blog": "1499750310107-5fef28a66643", "es/blog": "1499750310107-5fef28a66643", "default": "1497366216548-37526070297c", "thank-you": "1522071820081-009f0129c71c",
     "es/manago-ai": "1553877522-43269d4ea984", "es/markethink-ecommerce": "1552664730-d307ca884978", "es/salesmanago": "1517048676732-d65bc937f952",
     "ai-solutions": "1677442136019-21780ecad995", "es/soluciones-ia": "1677442136019-21780ecad995",
     "experience-marketing": "1552664730-d307ca884978", "es/marketing-experiencial": "1552664730-d307ca884978",
@@ -138,3 +138,8 @@ def mark_title(section_html):
 def hero_style(path):
     ph = HERO.get(path)
     return f' style="--hero:url({U.format(ph)})"' if ph else ""
+
+
+def hero_section(path, h1):
+    """Encabezado único de todas las internas: foto + solo el h1."""
+    return f'<section class="inner dark page-hero-x"{hero_style(path)}><div class="wrap">{mark_title(f"<h1>{h1}</h1>")}</div></section>'

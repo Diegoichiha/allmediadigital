@@ -456,18 +456,31 @@ def inner(d):
             tone = "light" + (" alt" if light % 2 == 0 else "")
         head = " page-hero-x" if not body else ""
         src = fx.grids(s["html"])
-        if head:
-            src = fx.mark_title(src)
         style = fx.hero_style(path) if head else ""
-        if head and not style:
-            m = re.search(r'<div class="cs-hero-image[^"]*">\s*<img src="([^"]+)"[^>]*>\s*</div>', src)
-            if m:
-                style = f' style="--hero:url({m[1]})"'
-                src = src.replace(m[0], "")
+        if head:
+            if not style:
+                m = re.search(r'<div class="cs-hero-image[^"]*">\s*<img src="([^"]+)"[^>]*>\s*</div>', src)
+                if m:
+                    style = f' style="--hero:url({m[1]})"'
+                    src = src.replace(m[0], "")
+                else:
+                    style = fx.hero_style("default")
+            h = re.search(r"<h1[^>]*>.*?</h1>", src, re.S)
+            if h:
+                rest = src.replace(h[0], "", 1)
+                src = fx.mark_title(h[0])
+                if re.sub(r"<[^>]+>|\s|&nbsp;", "", rest):
+                    rest = re.sub(r'class="([^"]*)"', lambda m: f'class="{scope(m[1])}"', rest)
+                    intro = f'<section class="inner light intro-x"><div class="wrap rv">{rest}</div></section>'
+                else:
+                    intro = ""
             else:
-                style = fx.hero_style("default")
+                intro = ""
         content = re.sub(r'class="([^"]*)"', lambda m: f'class="{scope(m[1])}"', src)
-        body.append(f'<section class="inner {tone}{head} {scope(cls)}"{style}><div class="wrap rv">{content}</div></section>')
+        hcls = "" if head else " " + scope(cls)
+        body.append(f'<section class="inner {tone}{head}{hcls}"{style}><div class="wrap rv">{content}</div></section>' + (intro if head else ""))
+        if head:
+            light = 1
     main = '<main class="inner-main">\n' + (d["raw"] if d.get("raw") else "\n".join(body)) + "\n</main>"
     doc = re.sub(r"<main>.*</main>", lambda m: main, doc, flags=re.S)
     doc = re.sub(r'<div class="promo">.*?</div>\n', "", doc)

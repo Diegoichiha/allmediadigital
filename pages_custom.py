@@ -31,10 +31,13 @@ def ic(name, cls="inf-svg"):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
 
 
-def hero(path, eyebrow, h1, lead, actions, aside=""):
-    title = fx.mark_title(f"<h1>{h1}</h1>")
-    inner = f'<div class="inf-hero"><div class="inf-hero-copy"><div class="eyebrow">{eyebrow}</div>{title}<p>{lead}</p><div class="g-actions">{actions}</div></div>{aside}</div>'
-    return f'<section class="inner dark page-hero-x"{fx.hero_style(path)}><div class="wrap">{inner}</div></section>'
+def hero(path, h1):
+    return fx.hero_section(path, h1)
+
+
+def intro(eyebrow, lead, actions, chips):
+    return (f'<section class="inner light intro-x inf-intro"><div class="wrap"><div class="inf-intro-top"><div><div class="eyebrow">{eyebrow}</div><p>{lead}</p></div>'
+            f'<div class="g-actions">{actions}</div></div><div class="inf-chips">{chips}</div></div></section>')
 
 
 def head(eyebrow, title, sub=""):
@@ -50,10 +53,9 @@ def en(audit):
     btn = f'<a class="btn btn-a" href="{audit}">Get your free audit <i>→</i></a>'
     cases = [("clock", "After-hours lead response"), ("filter", "Qualification and intake workflows"), ("send", "Follow-up by SMS and email"),
              ("cal", "Booking reminders and reactivation"), ("loop", "Internal automations that reduce manual work")]
-    aside = '<div class="inf-panel"><b>Common use cases</b>' + "".join(
-        f'<div class="inf-pill"><i>{ic(i)}</i><span>{t}</span><u></u></div>' for i, t in cases) + "</div>"
-    h = hero("ai-solutions", "Managed AI solutions", "AI is part of the system — not the headline.",
-             "We use AI where it improves speed-to-lead, qualification, follow-up and consistency. You do not buy another tool to manage. You get a business system that works faster and cleaner.", btn, aside)
+    chips = "".join(f'<div class="inf-chip"><i>{ic(i)}</i><span>{t}</span></div>' for i, t in cases)
+    h = hero("ai-solutions", "AI is part of the system — not the headline.") + intro("Managed AI solutions",
+             "We use AI where it improves speed-to-lead, qualification, follow-up and consistency. You do not buy another tool to manage. You get a business system that works faster and cleaner.", btn, chips)
     flow = sec("light", head("Where AI helps most", "When a lead comes in, minutes matter.",
                               "Especially for legal, dental / med spa and high-ticket home services. AI closes the gap between inquiry and human follow-up without forcing your team to be online 24/7.") + f'''
 <div class="inf-flow">
@@ -87,10 +89,9 @@ def es(audit):
     btn = f'<a class="btn btn-a" href="{audit}">Descubre cómo la IA puede ayudar a tu negocio <i>→</i></a>'
     live = [("phone", "Agente de voz IA", "Atiende llamadas y agenda citas", "Activo 24/7"), ("target", "Generación de leads", "Califica y convierte visitantes", "8 leads hoy"),
             ("trend", "SEO programático", "Cientos de páginas posicionándose", "312 páginas"), ("loop", "Automatizaciones", "Seguimiento, reseñas y re-engagement", "47 enviados hoy")]
-    aside = '<div class="inf-panel"><b>Tu equipo de IA, en vivo</b>' + "".join(
-        f'<div class="inf-pill"><i>{ic(i)}</i><span>{t}<small>{d}</small></span><u>{s}</u></div>' for i, t, d, s in live) + "</div>"
-    h = hero("es/soluciones-ia", "Soluciones de IA", "IA que realmente conoce tu negocio.",
-             "No es un chatbot que configuras tú mismo. Soluciones de IA personalizadas — agentes de voz, automatizaciones, seguimiento — diseñadas según cómo opera tu negocio y gestionadas por nuestro equipo.", btn, aside)
+    chips = "".join(f'<div class="inf-chip"><i>{ic(i)}</i><span>{t}<small>{d}</small></span><u>{st}</u></div>' for i, t, d, st in live)
+    h = hero("es/soluciones-ia", "IA que realmente conoce tu negocio.") + intro("Soluciones de IA",
+             "No es un chatbot que configuras tú mismo. Soluciones de IA personalizadas — agentes de voz, automatizaciones, seguimiento — diseñadas según cómo opera tu negocio y gestionadas por nuestro equipo.", btn, chips)
     pain = sec("light", head("El punto de partida", "Sabes que la IA puede ayudar. Pero ¿por dónde empezar?") + f'''
 <div class="inf-pain">
   <div class="inf-node"><i>{ic("clock")}</i><h3>No tienes tiempo para investigar</h3><p>Hay miles de herramientas de IA y tú diriges un negocio. No deberías convertirte en experto en tecnología para aprovecharla.</p></div>

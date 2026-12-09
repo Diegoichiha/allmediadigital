@@ -1,4 +1,5 @@
 """Blog: índice, artículos y relacionados (EN/ES). Lo usa build.py."""
+import fx
 import html
 import json
 import re
@@ -85,11 +86,8 @@ def index_main(posts, es):
             f'<span class="bl-ft">{v["title"]}</span><span class="bl-fd">{v["desc"]}</span><span class="bl-go">{T("Read article", "Leer artículo")} <em>→</em></span></span></a>')
     grid = "".join(card(p, es) for p in rest)
     audit = "/es/auditoria-gratis/" if es else "/free-audit/"
-    return f'''<section class="bl-hero dark"><div class="wrap">
-<div class="eyebrow">{T("Insights &amp; strategy", "Ideas y estrategia")}</div>
-<h1>{T("The Experience Marketing Blog", "El blog de marketing experiencial")}</h1>
-<p>{T("Practical strategies for service businesses that want to grow smarter, not louder. Now with news on the AI tools that change how marketing gets made.", "Estrategias prácticas para negocios de servicio que quieren crecer de forma inteligente, no ruidosa. Ahora también con noticias de las herramientas de IA que cambian la forma de hacer marketing.")}</p>
-</div></section>
+    return f'''{fx.hero_section("es/blog" if es else "blog", T("The Experience Marketing Blog", "El blog de marketing experiencial"))}
+<section class="inner light intro-x"><div class="wrap"><div class="eyebrow">{T("Insights &amp; strategy", "Ideas y estrategia")}</div><p>{T("Practical strategies for service businesses that want to grow smarter, not louder. Now with news on the AI tools that change how marketing gets made.", "Estrategias prácticas para negocios de servicio que quieren crecer de forma inteligente, no ruidosa. Ahora también con noticias de las herramientas de IA que cambian la forma de hacer marketing.")}</p></div></section>
 <section class="bl-list light"><div class="wrap">
 {feat}
 <div class="bl-filters" role="group" aria-label="{T("Filter by topic", "Filtrar por tema")}">{chips}</div>
@@ -129,14 +127,13 @@ def post_main(p, posts, es):
     rel = "".join(card(x, es) for x in related[:3])
     audit = "/es/auditoria-gratis/" if es else "/free-audit/"
     return f'''<div class="bl-progress" aria-hidden="true"></div>
-<section class="bl-phero dark"><div class="wrap">
+<section class="inner dark page-hero-x" style="--hero:url({p["cover"]})"><div class="wrap">{fx.mark_title("<h1>" + v["title"] + "</h1>")}</div></section>
+<section class="inner light intro-x bl-pintro"><div class="wrap">
 <nav class="bl-crumb" aria-label="breadcrumb"><a href="{blog}">Blog</a><span>/</span><a href="{blog}">{cat}</a></nav>
 <div class="bl-meta"><b>{cat}</b><i>{fdate(p["date"], es)}</i><i>{v["mins"]} min {T("read", "de lectura")}</i></div>
-<h1>{v["title"]}</h1>
 <p class="bl-lede">{v["desc"]}</p>
 <div class="bl-author">{who}</div>
 </div></section>
-<div class="bl-cover"><div class="wrap"><img src="{p["cover"]}" alt="" decoding="async"></div></div>
 <section class="bl-article light"><div class="wrap bl-grid2">
 <aside class="bl-toc"><b>{T("On this page", "En esta página")}</b><nav aria-label="{T("Table of contents", "Contenido")}"></nav>
 <div class="bl-share"><b>{T("Share", "Compartir")}</b><button type="button" data-copy>{T("Copy link", "Copiar enlace")}</button><a data-li href="#" target="_blank" rel="noopener">LinkedIn</a><a data-x href="#" target="_blank" rel="noopener">X</a></div></aside>
